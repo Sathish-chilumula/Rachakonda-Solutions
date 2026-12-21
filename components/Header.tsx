@@ -199,8 +199,8 @@ export default function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/crm/login"
+            <a
+              href="https://crm.rachakondasolutions.com/crm/login"
               className={`text-sm font-bold transition-colors px-3 py-1.5 rounded-xl border ${
                 isLight 
                   ? 'text-slate-700 hover:text-blue-700 border-slate-200 hover:bg-slate-50' 
@@ -208,7 +208,7 @@ export default function Header() {
               }`}
             >
               Staff Login
-            </Link>
+            </a>
             <Link
               href="/contact"
               className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-1.5"
@@ -220,8 +220,8 @@ export default function Header() {
 
           {/* Mobile Controls with dedicated Login Button */}
           <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
-            <Link
-              href="/crm/login"
+            <a
+              href="https://crm.rachakondasolutions.com/crm/login"
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all ${
                 isLight
                   ? 'bg-blue-50/90 hover:bg-blue-100 border-blue-200 text-blue-700 shadow-2xs'
@@ -231,7 +231,7 @@ export default function Header() {
             >
               <User className="w-3.5 h-3.5" />
               <span>Login</span>
-            </Link>
+            </a>
 
             <a
               href="tel:+919640333313"
@@ -408,14 +408,14 @@ export default function Header() {
                 </div>
 
                 {/* Staff & Admin Login Card in Mobile Drawer */}
-                <Link
-                  href="/crm/login"
+                <a
+                  href="https://crm.rachakondasolutions.com/crm/login"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-full text-center py-2.5 text-xs font-bold text-blue-900 bg-blue-50/80 hover:bg-blue-100 rounded-xl flex items-center justify-center gap-2 border border-blue-200 transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5 text-blue-600" />
                   <span>Staff &amp; Admin CRM Login</span>
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

@@ -165,7 +165,7 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <Link href="/privacy" className="text-slate-500 hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-slate-500 hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="/crm" className="text-slate-500 hover:text-white transition-colors">CRM Portal</Link>
+            <a href="https://crm.rachakondasolutions.com/crm/login" className="text-slate-500 hover:text-white transition-colors">CRM Portal</a>
           </div>
         </div>
       </div>
