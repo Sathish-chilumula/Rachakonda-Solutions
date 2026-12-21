@@ -4,6 +4,7 @@ import {
   sendCounselingInquiryEmail,
   sendEnrollmentAdminNotificationEmail,
 } from '@/lib/email';
+import { syncLeadToOracleCRM } from '@/lib/oracle-crm';
 
 export async function POST(request: NextRequest) {
   try {
@@ -56,6 +57,21 @@ export async function POST(request: NextRequest) {
       .select()
       .single();
 
+    // Dual-write sync to Oracle Cloud Admissions CRM (non-blocking)
+    const oracleSyncPromise = syncLeadToOracleCRM({
+      studentName: name.trim(),
+      primaryPhone: phone.trim(),
+      email: email?.trim() || null,
+      courseOrSubject: course,
+      stateOrCity: state || 'Telangana',
+      sourceCode: 'WEBSITE_ENQUIRY',
+      campaignName: 'rachakondasolutions_enroll',
+      notes: `Website Enrollment Form | Category: ${category || 'Education Guidance'}`,
+    }).catch((e) => {
+      console.warn('Non-blocking Oracle CRM enrollment sync error:', e);
+      return { synced: false };
+    });
+
     // 3. Automated dual-provider email notifications (Resend primary, Brevo fallback)
     try {
       const emailTasks: Promise<any>[] = [];
@@ -84,7 +100,7 @@ export async function POST(request: NextRequest) {
         })
       );
 
-      const results = await Promise.allSettled(emailTasks);
+      const results = await Promise.allSettled([...emailTasks, oracleSyncPromise]);
       const studentAckSent = results[0]?.status === 'fulfilled' && (results[0] as any).value?.success;
       if (studentAckSent && leadData?.id) {
         await supabaseAdmin
@@ -96,6 +112,7 @@ export async function POST(request: NextRequest) {
       }
     } catch (e) {
       console.error('Counseling email dispatch error:', e);
+      await oracleSyncPromise;
     }
 
     return NextResponse.json({

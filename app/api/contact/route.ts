@@ -4,6 +4,7 @@ import {
   sendContactConfirmationEmail,
   sendContactAdminNotificationEmail,
 } from '@/lib/email';
+import { syncLeadToOracleCRM } from '@/lib/oracle-crm';
 
 export async function POST(request: NextRequest) {
   try {
@@ -42,6 +43,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
+    // Dual-write sync to Oracle Cloud Admissions CRM (non-blocking)
+    const oracleSyncPromise = syncLeadToOracleCRM({
+      studentName: name.trim(),
+      primaryPhone: phone.trim(),
+      email: email?.trim() || null,
+      courseOrSubject: subject || 'General Counseling Inquiry',
+      stateOrCity: state || 'Telangana',
+      sourceCode: 'COUNSELLING_BOOKING',
+      campaignName: 'rachakondasolutions_contact',
+      notes: message ? `Website Contact Form: ${message}` : 'Website Contact Form Inquiry',
+    }).catch((e) => {
+      console.warn('Non-blocking Oracle CRM contact sync error:', e);
+      return { synced: false };
+    });
+
     // Automated dual-provider email notifications (Resend primary, Brevo fallback)
     try {
       const emailTasks: Promise<any>[] = [];
@@ -70,7 +86,7 @@ export async function POST(request: NextRequest) {
         })
       );
 
-      const results = await Promise.allSettled(emailTasks);
+      const results = await Promise.allSettled([...emailTasks, oracleSyncPromise]);
       const userAckSent = results[0]?.status === 'fulfilled' && (results[0] as any).value?.success;
       if (userAckSent && data?.id) {
         await supabaseAdmin
@@ -82,6 +98,7 @@ export async function POST(request: NextRequest) {
       }
     } catch (emailErr) {
       console.warn('Non-blocking contact email dispatch error:', emailErr);
+      await oracleSyncPromise;
     }
 
     return NextResponse.json({

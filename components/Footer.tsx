@@ -166,6 +166,7 @@ export default function Footer() {
             <Link href="/privacy" className="text-slate-500 hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-slate-500 hover:text-white transition-colors">Terms of Service</Link>
             <a href="https://crm.rachakondasolutions.com/crm/login" className="text-slate-500 hover:text-white transition-colors">CRM Portal</a>
+            <Link href="/crm/login" className="text-slate-500 hover:text-white transition-colors">Hiring &amp; Legacy CRM</Link>
           </div>
         </div>
       </div>
