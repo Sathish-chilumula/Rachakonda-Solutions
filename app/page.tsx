@@ -160,6 +160,17 @@ export default function Home() {
                 The dedicated education portal for students in Telangana &amp; Andhra Pradesh. Find the right college, explore entrance exams, track scholarships, and plan your career.
               </motion.p>
 
+              <a href="https://crm.rachakondasolutions.com/apply"
+                className="group mx-auto mb-5 flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left text-slate-950 shadow-lg focus-visible:outline-4 focus-visible:outline-teal-300 lg:mx-0">
+                <span>
+                  <strong className="flex items-center gap-2 text-lg"><GraduationCap size={22} aria-hidden /> Admissions open</strong>
+                  <span className="mt-1 block text-xs font-semibold text-slate-700">EAPCET · NEET · POLYCET · JEE · ECET</span>
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white group-hover:bg-teal-900">
+                  Apply or resume <ArrowRight size={16} aria-hidden />
+                </span>
+              </a>
+
               {/* Tabbed Search Bar */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
