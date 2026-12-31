@@ -1,5 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="256" fill="#1E3A8A"/>
-  <circle cx="256" cy="256" r="220" fill="none" stroke="#F59E0B" stroke-width="12" opacity="0.3"/>
-  <text x="50%" y="52%" font-family="Arial, Helvetica, sans-serif" font-size="280" font-weight="bold" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071436"/>
+      <stop offset="52%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="84%" cy="16%" r="52%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealGlow" cx="18%" cy="84%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle badge -->
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#pinkGlow)"/>
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#tealGlow)"/>
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="none" stroke="url(#rimGrad)" stroke-width="4"/>
+
+  <!-- Geometric bold white "R" monogram (font-free for identical rendering everywhere) -->
+  <path
+    d="M128 106
+       C128 96 136 88 146 88
+       L280 88
+       C346 88 390 124 390 184
+       C390 229 363 263 322 275
+       L382 350
+       C388 358 382 370 372 370
+       L320 370
+       C313 370 307 366 303 360
+       L250 284
+       L198 284
+       L198 354
+       C198 363 191 370 182 370
+       L144 370
+       C135 370 128 363 128 354
+       Z
+       M198 150
+       L198 228
+       L270 228
+       C301 228 320 212 320 189
+       C320 166 301 150 270 150
+       Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+  />
+
+  <!-- Ascending orange-to-gold growth bars + clean emerald arrow tucked inside R counter -->
+  <rect x="208" y="198" width="16" height="24" rx="5" fill="url(#barGrad)"/>
+  <rect x="232" y="185" width="16" height="37" rx="5" fill="url(#barGrad)"/>
+  <rect x="256" y="171" width="16" height="51" rx="5" fill="url(#barGrad)"/>
+  <path
+    d="M212 184 Q244 176 286 164 M276 158 L289 162 L283 175"
+    fill="none"
+    stroke="#34D399"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Sleek emerald open book wings at base -->
+  <path
+    d="M110 388
+       Q186 376 256 414
+       Q326 376 402 388
+       L390 422
+       Q324 410 264 446
+       C259 449 253 449 248 446
+       Q188 410 122 422
+       Z"
+    fill="url(#bookGrad)"
+  />
+  <!-- Crisp center spine highlight -->
+  <path
+    d="M256 414 L256 446"
+    stroke="#071436"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.35"
+  />
 </svg>

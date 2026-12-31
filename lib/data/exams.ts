@@ -18,88 +18,166 @@ export interface Exam {
   pattern: string[];
   dates: ExamDate[];
   officialWebsite: string;
+  coachingCourseId?: string;
 }
 
 export const examsData: Exam[] = [
   {
     id: 'e1',
-    slug: 'ts-eamcet',
-    name: 'TS EAMCET',
-    fullName: 'Telangana State Engineering, Agriculture & Medical Common Entrance Test',
-    conductingBody: 'JNTU Hyderabad on behalf of TSCHE',
+    slug: 'tg-eapcet',
+    name: 'TG EAPCET',
+    fullName: 'Telangana Engineering, Agriculture & Pharmacy Common Entrance Test',
+    conductingBody: 'JNTU Hyderabad on behalf of TGCHE',
     level: 'State',
-    category: 'Engineering & Medical',
+    category: 'Engineering, Agriculture & Pharmacy',
     mode: 'Computer Based Test (CBT)',
     frequency: 'Once a year',
-    description: 'TS EAMCET is a state-level entrance exam for admission to Engineering, Agriculture, and Medical (Pharmacy, Veterinary etc.) courses offered by various colleges in Telangana.',
-    eligibility: 'Candidates must have passed or appeared for the final year of Intermediate Examination (10+2 pattern) with Mathematics, Physics, and Chemistry/Biology as optional or related vocational courses.',
+    description:
+      'TG EAPCET (formerly TS EAMCET) is the state-level entrance exam for B.Tech, B.Pharmacy, Pharm.D, B.Sc Agriculture, and allied courses across Telangana.',
+    eligibility:
+      'Passed or appearing for Intermediate (10+2) with MPC or BiPC from TGBIE or equivalent.',
     pattern: [
       'Total Questions: 160 (Objective Type)',
       'Duration: 180 Minutes',
-      'Mathematics/Biology: 80 Marks',
+      'Mathematics / Biology: 80 Marks',
       'Physics: 40 Marks',
       'Chemistry: 40 Marks',
-      'No Negative Marking'
+      'No Negative Marking',
     ],
     dates: [
-      { event: 'Notification Release', date: 'February 2025' },
-      { event: 'Application Start', date: 'March 2025' },
-      { event: 'Exam Dates (Engineering)', date: 'May 2025' },
-      { event: 'Exam Dates (Agriculture/Medical)', date: 'May 2025' }
+      { event: 'Notification & Applications', date: 'Check official portal' },
+      { event: 'Examination Window', date: 'Annual (April–May)' },
+      { event: 'Counselling & Web Options', date: 'Post results' },
     ],
-    officialWebsite: 'https://eamcet.tsche.ac.in/'
+    officialWebsite: 'https://eapcet.tgche.ac.in/',
+    coachingCourseId: 'eapcet',
   },
   {
     id: 'e2',
-    slug: 'ap-eamcet',
-    name: 'AP EAPCET (EAMCET)',
+    slug: 'ap-eapcet',
+    name: 'AP EAPCET',
     fullName: 'Andhra Pradesh Engineering, Agriculture and Pharmacy Common Entrance Test',
-    conductingBody: 'JNTU Anantapur on behalf of APSCHE',
+    conductingBody: 'JNTU on behalf of APSCHE',
     level: 'State',
-    category: 'Engineering & Pharmacy',
+    category: 'Engineering, Agriculture & Pharmacy',
     mode: 'Computer Based Test (CBT)',
     frequency: 'Once a year',
-    description: 'AP EAPCET is conducted for admission into various professional courses offered in University/Private Colleges in the state of Andhra Pradesh.',
-    eligibility: 'Passed or appearing in 10+2 with MPC/BiPC from Board of Intermediate Education, AP or equivalent.',
+    description:
+      'AP EAPCET is conducted for admission into engineering, agriculture, and pharmacy programs in university and private colleges across Andhra Pradesh.',
+    eligibility:
+      'Passed or appearing in 10+2 with MPC or BiPC from Board of Intermediate Education, AP or equivalent.',
     pattern: [
       'Total Questions: 160 (Multiple Choice)',
       'Duration: 3 Hours',
-      'Maths/Botany+Zoology: 80 Marks',
+      'Maths / Botany + Zoology: 80 Marks',
       'Physics: 40 Marks',
-      'Chemistry: 40 Marks'
+      'Chemistry: 40 Marks',
     ],
     dates: [
-      { event: 'Notification Release', date: 'March 2025' },
-      { event: 'Exam Dates', date: 'May 2025' }
+      { event: 'Notification & Applications', date: 'Check official portal' },
+      { event: 'Examination Window', date: 'Annual (May)' },
     ],
-    officialWebsite: 'https://cets.apsche.ap.gov.in/EAPCET'
+    officialWebsite: 'https://cets.apsche.ap.gov.in/EAPCET',
+    coachingCourseId: 'eapcet',
   },
   {
     id: 'e3',
+    slug: 'neet-ug',
+    name: 'NEET UG',
+    fullName: 'National Eligibility cum Entrance Test (Undergraduate)',
+    conductingBody: 'National Testing Agency (NTA)',
+    level: 'National',
+    category: 'Medical & Allied Health',
+    mode: 'Pen & Paper (OMR)',
+    frequency: 'Once a year',
+    description:
+      'National entrance exam for MBBS, BDS, BAMS, BHMS, BUMS, and allied healthcare seats across government and private medical colleges in India.',
+    eligibility: 'Passed or appearing in 10+2 with Physics, Chemistry, Biology/Biotechnology & English.',
+    pattern: [
+      'Biology (Botany & Zoology), Physics & Chemistry',
+      'NCERT Class 11 & 12 syllabus aligned',
+      'Negative marking applies for incorrect responses',
+    ],
+    dates: [
+      { event: 'Applications & Exam Date', date: 'Check NTA NEET portal' },
+      { event: 'Counselling (AIQ & State)', date: 'Post results' },
+    ],
+    officialWebsite: 'https://neet.nta.nic.in/',
+    coachingCourseId: 'neet',
+  },
+  {
+    id: 'e4',
+    slug: 'polycet',
+    name: 'POLYCET (TG & AP)',
+    fullName: 'Polytechnic Common Entrance Test',
+    conductingBody: 'SBTET Telangana / SBTET Andhra Pradesh',
+    level: 'State',
+    category: 'Polytechnic Diploma',
+    mode: 'Pen & Paper (OMR)',
+    frequency: 'Once a year',
+    description:
+      'Entrance test for 10th-pass students seeking admission to 3-year engineering and non-engineering diploma programs with lateral entry into B.Tech 2nd year.',
+    eligibility: 'Passed or appearing for Class 10 (SSC) or equivalent examination.',
+    pattern: [
+      'Mathematics, Physics & Chemistry (plus Biology where applicable)',
+      'Objective multiple-choice format',
+      'No negative marking',
+    ],
+    dates: [
+      { event: 'Notification & Applications', date: 'Check SBTET portal' },
+      { event: 'Exam & Web Options', date: 'Annual (April–June)' },
+    ],
+    officialWebsite: 'https://polycet.sbtet.telangana.gov.in/',
+    coachingCourseId: 'polycet',
+  },
+  {
+    id: 'e5',
+    slug: 'tsrjc',
+    name: 'TSRJC CET',
+    fullName: 'Telangana State Residential Junior Colleges Common Entrance Test',
+    conductingBody: 'Telangana State Residential Educational Institutions Society',
+    level: 'State',
+    category: 'After 10th Residential Inter',
+    mode: 'Pen & Paper (OMR)',
+    frequency: 'Once a year',
+    description:
+      'Entrance test for SSC students seeking admission into MPC, BiPC, and MEC groups at Telangana Residential Junior Colleges.',
+    eligibility: 'Appearing or passed Class 10 (SSC) in Telangana.',
+    pattern: [
+      'English, Mathematics / Biological Science, Physical Science & Social Studies',
+      'Multiple-choice questions based on SSC syllabus',
+    ],
+    dates: [
+      { event: 'Notification & Exam Date', date: 'Check TGRJC portal' },
+    ],
+    officialWebsite: 'https://tgrjc.cgg.gov.in/',
+    coachingCourseId: 'tsrjc',
+  },
+  {
+    id: 'e6',
     slug: 'tspsc-group-2',
     name: 'TSPSC Group 2',
     fullName: 'Telangana State Public Service Commission Group-II Services',
-    conductingBody: 'TSPSC',
+    conductingBody: 'TGPSC / TSPSC',
     level: 'State',
     category: 'Government Jobs',
-    mode: 'OMR Based / CBT',
+    mode: 'OMR / CBT',
     frequency: 'As per notification',
-    description: 'TSPSC Group 2 is a highly competitive exam for executive and non-executive posts in the Telangana State Government, such as Deputy Tahsildar, Sub-Registrar, and Municipal Commissioner.',
-    eligibility: 'A Bachelor\'s Degree from any recognized University in India. Age typically 18-44 years (relaxations apply).',
+    description:
+      'Competitive exam for executive and non-executive state service posts in Telangana such as Deputy Tahsildar, Sub-Registrar, and Municipal Commissioner.',
+    eligibility: "Bachelor's degree from a recognized university in India.",
     pattern: [
       'Paper I: General Studies and General Abilities (150 Marks)',
       'Paper II: History, Polity and Society (150 Marks)',
       'Paper III: Economy and Development (150 Marks)',
-      'Paper IV: Telangana Movement and State Formation (150 Marks)'
+      'Paper IV: Telangana Movement and State Formation (150 Marks)',
     ],
-    dates: [
-      { event: 'Notification', date: 'Announced' },
-      { event: 'Exam Date', date: 'TBD' }
-    ],
-    officialWebsite: 'https://www.tspsc.gov.in/'
-  }
+    dates: [{ event: 'Notification & Schedule', date: 'Check official TGPSC site' }],
+    officialWebsite: 'https://www.tgpsc.gov.in/',
+  },
 ];
 
 export function getExamBySlug(slug: string): Exam | undefined {
-  return examsData.find(e => e.slug === slug);
+  const normalized = slug === 'ts-eamcet' ? 'tg-eapcet' : slug === 'ap-eamcet' ? 'ap-eapcet' : slug;
+  return examsData.find((e) => e.slug === normalized);
 }

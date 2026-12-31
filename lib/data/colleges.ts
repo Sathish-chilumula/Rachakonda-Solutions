@@ -34,8 +34,8 @@ export const collegesData: College[] = [
     description: 'JNTUH is one of the premier engineering universities in India, offering top-tier B.Tech, M.Tech, and PhD programs with excellent placement records and state-of-the-art research facilities.',
     imageUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=1920',
     courses: [
-      { name: 'B.Tech in Computer Science & Engineering', duration: '4 Years', fees: '₹50,000 / year (Govt Quota)', eligibility: 'TS EAMCET / JEE Main' },
-      { name: 'B.Tech in Artificial Intelligence', duration: '4 Years', fees: '₹50,000 / year', eligibility: 'TS EAMCET' },
+      { name: 'B.Tech in Computer Science & Engineering', duration: '4 Years', fees: '₹50,000 / year (Govt Quota)', eligibility: 'TG EAPCET / JEE Main' },
+      { name: 'B.Tech in Artificial Intelligence', duration: '4 Years', fees: '₹50,000 / year', eligibility: 'TG EAPCET' },
       { name: 'M.Tech in Software Engineering', duration: '2 Years', fees: '₹30,000 / year', eligibility: 'GATE / TS PGECET' }
     ],
     placementHighlights: ['Highest Package: 44 LPA', 'Average Package: 6.5 LPA', '95% Placement Rate for CS/IT'],
@@ -53,7 +53,7 @@ export const collegesData: College[] = [
     description: 'Osmania University is the seventh oldest in India, known for its sprawling campus and comprehensive programs across Arts, Sciences, Engineering, and Commerce.',
     imageUrl: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=1920',
     courses: [
-      { name: 'B.E. in Electronics & Communication', duration: '4 Years', fees: '₹35,000 / year', eligibility: 'TS EAMCET' },
+      { name: 'B.E. in Electronics & Communication', duration: '4 Years', fees: '₹35,000 / year', eligibility: 'TG EAPCET' },
       { name: 'MBA', duration: '2 Years', fees: '₹50,000 / year', eligibility: 'TS ICET' },
       { name: 'B.Sc (Physical Sciences)', duration: '3 Years', fees: '₹15,000 / year', eligibility: 'DOST Admission' }
     ],
@@ -72,8 +72,8 @@ export const collegesData: College[] = [
     description: 'Andhra University is not just one of the oldest educational institutions in the country, but is also the first to be conceived as a residential and teaching-cum-affiliating University.',
     imageUrl: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&q=80&w=1920',
     courses: [
-      { name: 'B.Tech in Mechanical Engineering', duration: '4 Years', fees: '₹40,000 / year', eligibility: 'AP EAMCET' },
-      { name: 'B.Pharmacy', duration: '4 Years', fees: '₹45,000 / year', eligibility: 'AP EAMCET' },
+      { name: 'B.Tech in Mechanical Engineering', duration: '4 Years', fees: '₹40,000 / year', eligibility: 'AP EAPCET' },
+      { name: 'B.Pharmacy', duration: '4 Years', fees: '₹45,000 / year', eligibility: 'AP EAPCET' },
       { name: 'B.A. LL.B. (Hons)', duration: '5 Years', fees: '₹25,000 / year', eligibility: 'AP LAWCET' }
     ],
     placementHighlights: ['Highest Package: 18 LPA', 'Average Package: 4.5 LPA', '85% Placements'],

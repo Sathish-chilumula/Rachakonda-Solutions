@@ -4,34 +4,30 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, GraduationCap, MapPin, Phone, MessageCircle, Building2, BookOpen, Gift, Briefcase, User, Lock } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, ArrowUpRight, MessageCircle, LogIn } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const CRM_LOGIN_URL = 'https://crm.rachakondasolutions.com/crm/login';
 
 const navGroups = [
   {
-    label: 'Student Journey',
+    label: 'Pathways',
     items: [
-      { name: 'After 10th', href: '/after-10th', desc: 'Stream selection & next steps' },
-      { name: 'After Inter', href: '/after-inter', desc: 'Engineering, Medical, Commerce paths' },
-      { name: 'After Degree', href: '/after-degree', desc: 'Jobs, PG & higher education' },
+      { name: 'After 10th', href: '/after-10th', desc: 'Intermediate, POLYCET, TSRJC & ITI options' },
+      { name: 'After Intermediate', href: '/after-inter', desc: 'Engineering, Medical, Commerce & Law' },
+      { name: 'After Degree', href: '/after-degree', desc: 'Govt jobs, PG & higher education' },
     ],
   },
   {
     label: 'Explore',
     items: [
-      { name: 'Colleges', href: '/colleges', desc: 'Top colleges in TS & AP' },
-      { name: 'Exams', href: '/exams', desc: 'EAMCET, NEET, TSPSC & more' },
-      { name: 'Govt Jobs', href: '/government-jobs', desc: 'Latest openings by qualification' },
-      { name: 'Scholarships', href: '/scholarships', desc: 'TS, AP & national schemes' },
-      { name: 'Careers & Hiring', href: '/careers', desc: '★ 95 Staff Openings • Walk-in Drive' },
-    ],
-  },
-  {
-    label: 'Guidance',
-    items: [
-      { name: 'Career Guidance', href: '/career-guidance', desc: 'Free career roadmaps' },
-      { name: 'Resources', href: '/resources', desc: 'Papers, syllabus & study tools' },
-      { name: 'Courses', href: '/education', desc: 'Skill & professional courses' },
+      { name: 'Colleges', href: '/colleges', desc: 'Universities & colleges in TS & AP' },
+      { name: 'Entrance Exams', href: '/exams', desc: 'EAPCET, NEET, POLYCET, TSRJC & more' },
+      { name: 'Scholarships', href: '/scholarships', desc: 'State & national financial aid guides' },
+      { name: 'Govt Jobs', href: '/government-jobs', desc: 'TGPSC, APPSC, Police & central exams' },
+      { name: 'Study Resources', href: '/resources', desc: 'Official portals & exam prep tips' },
+      { name: 'Career Guidance', href: '/career-guidance', desc: 'Structured roadmaps by stream' },
     ],
   },
 ];
@@ -40,13 +36,14 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>('Pathways');
   const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -56,8 +53,18 @@ export default function Header() {
         setOpenGroup(null);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenGroup(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -65,112 +72,111 @@ export default function Header() {
     setOpenGroup(null);
   }, [pathname]);
 
-  const isLight = isScrolled || pathname !== '/';
+  const linkClass = (active: boolean) =>
+    `px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+      active
+        ? 'text-royal bg-blue-50 font-semibold'
+        : 'text-slate-body hover:text-ink hover:bg-slate-100'
+    }`;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isLight
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 py-2'
-          : 'bg-transparent py-3 sm:py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-[box-shadow,background-color] duration-200 border-b border-slate-200/80 ${
+        isScrolled
+          ? 'bg-white/95 backdrop-blur-lg shadow-sm'
+          : 'bg-white/98 backdrop-blur-md'
       }`}
     >
-      {/* Top bar — service area (Desktop only) */}
-      {!isScrolled && pathname === '/' && (
-        <div className="bg-blue-600 py-1.5 text-center text-xs font-medium text-white hidden md:block">
-          <span className="flex items-center justify-center gap-1.5">
-            <MapPin className="w-3 h-3" />
-            Serving students across <strong>Telangana &amp; Andhra Pradesh</strong>
-            <span className="mx-2 text-blue-300">|</span>
-            <Phone className="w-3 h-3" />
-            <a href="tel:+919640333313" className="hover:text-blue-200 transition-colors">+91 9640333313</a>
-          </span>
-        </div>
-      )}
-
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12 sm:h-14">
-          {/* Logo & Brand Name */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-sm bg-white p-1 border border-slate-200 group-hover:scale-105 transition-transform shrink-0">
+        <div className="flex items-center justify-between h-16 sm:h-[72px] gap-1.5 sm:gap-4">
+          {/* Brand — NO location name in header */}
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group">
+            <div className="relative w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white border border-slate-200 shadow-xs p-0.5 shrink-0">
               <Image
                 src="/images/logo.webp"
-                alt="Rachakonda Solutions Logo"
+                alt="Rachakonda Solutions Private Limited logo"
                 fill
-                className="object-contain p-0.5"
+                sizes="44px"
+                className="object-contain"
+                priority
                 unoptimized
               />
             </div>
-            <div className="flex flex-col">
-              <span className={`font-bold text-sm sm:text-lg tracking-tight leading-none block ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                Rachakonda <span className="text-amber-500">Solutions</span>
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-bold text-[13px] min-[390px]:text-[14px] sm:text-lg text-ink tracking-tight whitespace-nowrap">
+                Rachakonda <span className="text-saffron">Solutions</span>
               </span>
-              <span className={`text-[9px] sm:text-[10px] font-bold tracking-wider mt-0.5 ${isLight ? 'text-slate-500' : 'text-blue-200'}`}>
-                ESTD 2012 &bull; TS &amp; AP
+              <span className="text-[10px] sm:text-[11px] font-semibold text-forest mt-0.5 tabular-nums tracking-wide">
+                EST. {SITE_CONFIG.established}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav ref={dropdownRef} className="hidden lg:flex items-center gap-1">
-            <Link
-              href="/"
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                pathname === '/'
-                  ? 'text-blue-600 bg-blue-50'
-                  : isLight
-                  ? 'text-slate-600 hover:text-blue-600 hover:bg-slate-50'
-                  : 'text-white/90 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              Home
+          {/* Desktop Navigation */}
+          <nav ref={dropdownRef} aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+            <Link href="/education" className={linkClass(pathname.startsWith('/education'))}>
+              Programs
             </Link>
 
             {navGroups.map((group) => {
-              const isGroupActive = group.items.some(item => pathname.startsWith(item.href));
+              const isGroupActive = group.items.some((item) => pathname.startsWith(item.href));
+              const isOpen = openGroup === group.label;
               return (
                 <div key={group.label} className="relative">
                   <button
-                    onClick={() => setOpenGroup(openGroup === group.label ? null : group.label)}
-                    className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                      isGroupActive
-                        ? 'text-blue-600 bg-blue-50'
-                        : isLight
-                        ? 'text-slate-600 hover:text-blue-600 hover:bg-slate-50'
-                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setOpenGroup(isOpen ? null : group.label)}
+                    className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+                      isGroupActive || isOpen
+                        ? 'text-royal bg-blue-50 font-semibold'
+                        : 'text-slate-body hover:text-ink hover:bg-slate-100'
                     }`}
                   >
                     {group.label}
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        openGroup === group.label ? 'rotate-180' : ''
+                      aria-hidden="true"
+                      className={`w-3.5 h-3.5 text-slate-muted transition-transform duration-150 ${
+                        isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   <AnimatePresence>
-                    {openGroup === group.label && (
+                    {isOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                        role="menu"
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50"
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.14 }}
+                        className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50"
                       >
-                        {group.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className={`flex flex-col px-4 py-3 hover:bg-blue-50 transition-colors border-b border-slate-50 last:border-0 ${
-                              pathname.startsWith(item.href) ? 'bg-blue-50' : ''
-                            }`}
-                          >
-                            <span className={`text-sm font-semibold ${pathname.startsWith(item.href) ? 'text-blue-600' : 'text-slate-800'}`}>
-                              {item.name}
-                            </span>
-                            <span className="text-xs text-slate-500 mt-0.5">{item.desc}</span>
-                          </Link>
-                        ))}
+                        {group.items.map((item) => {
+                          const active = pathname.startsWith(item.href);
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              role="menuitem"
+                              className={`block px-4 py-2.5 mx-1.5 rounded-xl transition-colors ${
+                                active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                              }`}
+                            >
+                              <span
+                                className={`block text-sm font-semibold ${
+                                  active ? 'text-royal' : 'text-ink'
+                                }`}
+                              >
+                                {item.name}
+                              </span>
+                              <span className="block text-xs text-slate-muted mt-0.5">
+                                {item.desc}
+                              </span>
+                            </Link>
+                          );
+                        })}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -178,243 +184,219 @@ export default function Header() {
               );
             })}
 
-            {/* Direct Careers Highlight Link */}
-            <Link
-              href="/careers"
-              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-xl transition-all ${
-                pathname === '/careers'
-                  ? 'bg-amber-500 text-slate-950 shadow-sm'
-                  : isLight
-                  ? 'text-amber-800 bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80'
-                  : 'text-amber-300 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40'
-              }`}
-            >
-              <Briefcase className="w-3.5 h-3.5 text-amber-600" />
-              <span>Careers</span>
-              <span className="text-[10px] bg-red-600 text-white font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-tight animate-pulse">
-                95 Posts
-              </span>
+            <Link href="/about" className={linkClass(pathname === '/about')}>
+              About
+            </Link>
+            <Link href="/contact" className={linkClass(pathname === '/contact')}>
+              Contact
             </Link>
           </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Desktop Right Actions — Staff Login + Apply Now */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <a
-              href="https://crm.rachakondasolutions.com/crm/login"
-              className={`text-sm font-bold transition-colors px-3 py-1.5 rounded-xl border ${
-                isLight 
-                  ? 'text-slate-700 hover:text-blue-700 border-slate-200 hover:bg-slate-50' 
-                  : 'text-white/90 hover:text-white border-white/20 hover:bg-white/10'
-              }`}
+              href={CRM_LOGIN_URL}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-ink text-sm font-semibold transition-colors whitespace-nowrap"
             >
+              <LogIn aria-hidden="true" className="w-4 h-4 text-royal" />
               Staff Login
             </a>
-            <Link
-              href="/contact"
-              className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-1.5"
+            <a
+              href={SITE_CONFIG.applyUrl}
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 hover:from-orange-600 hover:via-rose-600 hover:to-pink-700 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-shadow shadow-md shadow-pink-500/25 hover:shadow-lg whitespace-nowrap"
             >
-              <GraduationCap className="w-4 h-4" />
-              Free Counseling
-            </Link>
+              Apply Now
+              <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+            </a>
           </div>
 
-          {/* Mobile Controls with dedicated Login Button */}
-          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+          {/* Mobile Controls — compact Login + Call + Menu inside 360px+ */}
+          <div className="flex lg:hidden items-center gap-1 sm:gap-1.5 shrink-0">
             <a
-              href="https://crm.rachakondasolutions.com/crm/login"
-              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all ${
-                isLight
-                  ? 'bg-blue-50/90 hover:bg-blue-100 border-blue-200 text-blue-700 shadow-2xs'
-                  : 'bg-white/15 hover:bg-white/25 border-white/25 text-white'
-              }`}
-              title="Staff & Admin CRM Login"
+              href={CRM_LOGIN_URL}
+              aria-label="Staff Login"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg border border-blue-200 bg-blue-50 text-royal text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap"
             >
-              <User className="w-3.5 h-3.5" />
+              <LogIn aria-hidden="true" className="w-3.5 h-3.5" />
               <span>Login</span>
             </a>
-
             <a
-              href="tel:+919640333313"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 active:scale-95 transition-transform"
-              aria-label="Direct Phone Helpline"
+              href={SITE_CONFIG.phones[0].href}
+              aria-label={`Call ${SITE_CONFIG.phones[0].display}`}
+              className="inline-flex items-center justify-center gap-1 p-2 sm:px-2.5 rounded-lg border border-emerald-200 bg-emerald-50 text-forest text-xs font-bold transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" />
-              <span className="text-xs font-bold text-emerald-700">Call</span>
+              <Phone aria-hidden="true" className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Call</span>
             </a>
-
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 rounded-xl transition-colors ${
-                isLight ? 'text-slate-800 hover:bg-slate-100 bg-slate-50' : 'text-white hover:bg-white/10 bg-white/10'
-              }`}
-              aria-label="Toggle menu"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="p-2 rounded-lg border border-slate-200 text-ink hover:bg-slate-100 transition-colors"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer (Native App Sheet Feel) */}
+      {/* Mobile Menu Sheet */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-slate-100 shadow-2xl overflow-hidden max-h-[85vh] overflow-y-auto"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-white border-t border-slate-200 overflow-hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-2xl"
           >
-            <div className="max-w-7xl mx-auto px-4 py-4 space-y-3">
-              {/* Service area badge & App Greeting */}
-              <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl flex items-center justify-between">
+            <div className="px-4 py-5 space-y-4">
+              {/* Energetic Admissions Card (NO fee tag) */}
+              <div className="hero-canvas text-white rounded-2xl p-4 space-y-3">
                 <div>
-                  <p className="text-xs font-bold text-blue-900">Rachakonda Solutions Portal</p>
-                  <p className="text-[11px] text-blue-600 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-blue-500" /> Serving Telangana &amp; Andhra Pradesh
+                  <p className="text-xs font-semibold text-amber-300">Admissions Open · 45-Day Coaching</p>
+                  <p className="font-display text-lg font-bold mt-0.5">
+                    EAPCET, NEET, POLYCET &amp; TSRJC
+                  </p>
+                  <p className="text-xs text-blue-100 mt-1">
+                    Offline &amp; Live Online Zoom · English &amp; Telugu Medium
                   </p>
                 </div>
-                <span className="text-[10px] bg-blue-600 text-white font-bold px-2 py-0.5 rounded-full">
-                  ESTD 2012
-                </span>
+                <a
+                  href={SITE_CONFIG.applyUrl}
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm py-2.5 px-4 rounded-xl shadow-md"
+                >
+                  Take Admission Now
+                  <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+                </a>
               </div>
 
-              {/* Urgent Hiring Banner in Mobile Drawer */}
-              <Link
-                href="/careers"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-3 bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 border border-amber-300 rounded-2xl flex items-center justify-between shadow-xs hover:border-amber-400 transition-colors"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold shrink-0 shadow-sm">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-black text-amber-950 flex items-center gap-1.5">
-                      We Are Hiring 95 Staff!
-                      <span className="animate-pulse inline-block w-2 h-2 rounded-full bg-red-600"></span>
-                    </p>
-                    <p className="text-[10px] text-amber-800 font-medium">Walk-in Interview Drive &bull; Apply Online</p>
-                  </div>
-                </div>
-                <span className="text-[10px] font-extrabold text-amber-950 bg-amber-300/80 px-2 py-0.5 rounded-lg shrink-0">
-                  Apply &rarr;
-                </span>
-              </Link>
-
-              {/* Quick App Shortcut Grid (Proper spacing on mobile, no squishing!) */}
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 pt-1 pb-2">
-                {[
-                  { label: 'Colleges', href: '/colleges', icon: Building2, color: 'text-blue-600 bg-blue-50' },
-                  { label: 'Exams', href: '/exams', icon: BookOpen, color: 'text-teal-600 bg-teal-50' },
-                  { label: 'Careers (95)', href: '/careers', icon: Briefcase, color: 'text-amber-700 bg-amber-50 border border-amber-200' },
-                  { label: 'Scholarships', href: '/scholarships', icon: Gift, color: 'text-purple-600 bg-purple-50' },
-                  { label: 'Govt Jobs', href: '/government-jobs', icon: Briefcase, color: 'text-slate-600 bg-slate-100' },
-                ].map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex flex-col items-center p-2 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-slate-100 active:scale-95 transition-all text-center min-w-0"
-                  >
-                    <div className={`w-8 h-8 rounded-xl ${item.color} flex items-center justify-center mb-1 shrink-0`}>
-                      <item.icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-800 truncate w-full">{item.label}</span>
-                  </Link>
-                ))}
-              </div>
-
-              {/* Navigation links */}
-              <div className="space-y-1">
+              <div className="space-y-1 border-b border-slate-100 pb-3">
                 <Link
                   href="/"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    pathname === '/' ? 'bg-blue-50 text-blue-600' : 'text-slate-700 hover:bg-slate-50'
+                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${
+                    pathname === '/' ? 'bg-blue-50 text-royal' : 'text-ink hover:bg-slate-50'
                   }`}
                 >
                   Home
                 </Link>
-
-                {navGroups.map((group) => (
-                  <div key={group.label} className="border-b border-slate-50 last:border-0 pb-1">
-                    <button
-                      onClick={() => setOpenMobileGroup(openMobileGroup === group.label ? null : group.label)}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                    >
-                      <span>{group.label}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                          openMobileGroup === group.label ? 'rotate-180 text-blue-600' : ''
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence>
-                      {openMobileGroup === group.label && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          className="overflow-hidden ml-3 mt-1 border-l-2 border-blue-200 pl-3 space-y-1"
-                        >
-                          {group.items.map((item) => (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
-                                pathname.startsWith(item.href)
-                                  ? 'text-blue-600 font-semibold bg-blue-50'
-                                  : 'text-slate-600 hover:bg-slate-50'
-                              }`}
-                            >
-                              <div className="font-semibold">{item.name}</div>
-                              <div className="text-[11px] text-slate-400">{item.desc}</div>
-                            </Link>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
                 <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full text-center py-3 text-sm font-bold text-slate-950 bg-amber-500 rounded-xl hover:bg-amber-400 shadow-md flex items-center justify-center gap-1.5"
+                  href="/education"
+                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${
+                    pathname.startsWith('/education') ? 'bg-blue-50 text-royal' : 'text-ink hover:bg-slate-50'
+                  }`}
                 >
-                  <GraduationCap className="w-4 h-4" />
-                  Book Free Counseling Session
+                  Coaching Programs
                 </Link>
 
+                {navGroups.map((group) => {
+                  const isOpen = openMobileGroup === group.label;
+                  return (
+                    <div key={group.label}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenMobileGroup(isOpen ? null : group.label)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-slate-50"
+                      >
+                        <span>{group.label}</span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`w-4 h-4 text-slate-muted transition-transform ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="overflow-hidden pl-4 ml-3 border-l-2 border-blue-100 space-y-0.5 py-1"
+                          >
+                            {group.items.map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                className={`block px-3 py-2 rounded-lg text-sm ${
+                                  pathname.startsWith(item.href)
+                                    ? 'bg-blue-50 text-royal font-semibold'
+                                    : 'text-slate-body hover:bg-slate-50'
+                                }`}
+                              >
+                                {item.name}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+
+                <Link
+                  href="/about"
+                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${
+                    pathname === '/about' ? 'bg-blue-50 text-royal' : 'text-ink hover:bg-slate-50'
+                  }`}
+                >
+                  About Us
+                </Link>
+                <Link
+                  href="/contact"
+                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${
+                    pathname === '/contact' ? 'bg-blue-50 text-royal' : 'text-ink hover:bg-slate-50'
+                  }`}
+                >
+                  Contact &amp; Campus
+                </Link>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  {SITE_CONFIG.phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-ink"
+                    >
+                      <span className="text-[11px] text-slate-muted">{p.label}</span>
+                      <span className="text-xs font-bold tabular-nums mt-0.5">{p.display}</span>
+                    </a>
+                  ))}
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <a
-                    href="tel:+919640333313"
-                    className="py-2.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-center gap-1.5"
-                  >
-                    <Phone className="w-3.5 h-3.5" /> Call +91 9640333313
-                  </a>
-                  <a
-                    href="https://wa.me/919640333313"
+                    href={SITE_CONFIG.whatsappChannelUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 text-xs font-bold text-green-700 bg-green-50 border border-green-200 rounded-xl flex items-center justify-center gap-1.5"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-forest-soft border border-emerald-200 text-forest text-xs font-bold"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Support
+                    <MessageCircle aria-hidden="true" className="w-4 h-4 shrink-0" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-50 via-pink-50 to-purple-50 border border-pink-200 text-pink-700 text-xs font-bold"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current shrink-0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    Instagram
                   </a>
                 </div>
-
-                {/* Staff & Admin Login Card in Mobile Drawer */}
                 <a
-                  href="https://crm.rachakondasolutions.com/crm/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 text-xs font-bold text-blue-900 bg-blue-50/80 hover:bg-blue-100 rounded-xl flex items-center justify-center gap-2 border border-blue-200 transition-colors"
+                  href={CRM_LOGIN_URL}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 border border-blue-200 text-royal text-sm font-bold"
                 >
-                  <Lock className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Staff &amp; Admin CRM Login</span>
+                  <LogIn aria-hidden="true" className="w-4 h-4" />
+                  Staff &amp; CRM Login
                 </a>
               </div>
             </div>

@@ -1,233 +1,287 @@
-'use client';
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, Monitor, BookOpen, GraduationCap, Clock, Sun, ArrowRight, Filter } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Check,
+  Clock,
+  Video,
+  Languages,
+  MessageCircle,
+  Phone,
+  Cpu,
+  Stethoscope,
+  Wrench,
+  Landmark,
+  Sun,
+  BookOpen,
+  Moon,
+  Bus,
+  Users,
+} from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+import { SITE_CONFIG } from '@/lib/site-config';
 
-const categories = [
-  { id: 'computer', name: 'Computer Training', icon: Monitor },
-  { id: 'consultancy', name: 'Education Consultancy', icon: GraduationCap },
-  { id: 'tutorial', name: 'Tutorial Point', icon: BookOpen },
-  { id: 'crash', name: 'Crash Courses', icon: Clock },
-  { id: 'summer', name: 'Summer Camp', icon: Sun },
+export const metadata: Metadata = {
+  title: 'Coaching Programs — EAPCET, NEET, POLYCET & TSRJC',
+  description:
+    '45-day intensive coaching for EAPCET, NEET, POLYCET, and TSRJC at Gajwel Campus & Live Online Zoom (English & Telugu Medium), with guided college exposure visits and free admission counselling.',
+};
+
+const cardMeta = {
+  eapcet: { icon: Cpu, image: '/images/card-eapcet.jpg', accent: 'text-blue-700 bg-blue-50 border-blue-200' },
+  neet: { icon: Stethoscope, image: '/images/card-neet.jpg', accent: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+  polycet: { icon: Wrench, image: '/images/card-polycet-purple.jpg', accent: 'text-purple-700 bg-purple-50 border-purple-200' },
+  tsrjc: { icon: Landmark, image: '/images/card-tsrjc-orange.jpg', accent: 'text-orange-700 bg-orange-50 border-orange-200' },
+} as const;
+
+const scheduleMeta = [
+  { icon: Sun, tint: 'bg-emerald-50 border-emerald-200', iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white' },
+  { icon: BookOpen, tint: 'bg-blue-50 border-blue-200', iconBg: 'bg-gradient-to-br from-blue-600 to-indigo-700 text-white' },
+  { icon: Moon, tint: 'bg-purple-50 border-purple-200', iconBg: 'bg-gradient-to-br from-purple-600 to-pink-500 text-white' },
 ];
 
-const courses = [
-  {
-    id: 'full-stack-web',
-    title: 'Full Stack Web Development',
-    category: 'computer',
-    duration: '6 Months',
-    mode: 'Online / Offline',
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800',
-    description: 'Master modern web technologies including React, Node.js, and Next.js.',
-  },
-  {
-    id: 'data-science',
-    title: 'Data Science & Machine Learning',
-    category: 'computer',
-    duration: '8 Months',
-    mode: 'Online',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800',
-    description: 'Learn Python, Pandas, Scikit-learn, and build predictive models.',
-  },
-  {
-    id: 'study-abroad',
-    title: 'Study Abroad Counseling',
-    category: 'consultancy',
-    duration: 'Flexible',
-    mode: 'Offline',
-    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800',
-    description: 'Expert guidance for admissions to top universities worldwide.',
-  },
-  {
-    id: 'math-physics-crash',
-    title: 'Math & Physics Crash Course',
-    category: 'crash',
-    duration: '45 Days',
-    mode: 'Online / Offline',
-    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800',
-    description: 'Intensive preparation for board exams and competitive tests.',
-  },
-  {
-    id: 'coding-camp',
-    title: 'Kids Coding Summer Camp',
-    category: 'summer',
-    duration: '4 Weeks',
-    mode: 'Offline',
-    image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800',
-    description: 'Fun and interactive coding basics for children aged 8-14.',
-  },
-  {
-    id: 'english-speaking',
-    title: 'Spoken English Mastery',
-    category: 'tutorial',
-    duration: '3 Months',
-    mode: 'Online',
-    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800',
-    description: 'Improve your fluency, vocabulary, and confidence in English.',
-  },
-];
-
-export default function EducationPortal() {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const filteredCourses = courses.filter((course) => {
-    const matchesCategory = activeCategory === 'all' || course.category === activeCategory;
-    const matchesSearch = course.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
+export default function EducationProgramsPage() {
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-20">
-      {/* Hero Section */}
-      <section className="bg-blue-950 text-white py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=1920')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold mb-6 font-display"
+    <div className="bg-white text-ink">
+      <PageHeader
+        sectionLabel="Admissions Open · 45-Day Coaching"
+        title="EAPCET, NEET, POLYCET & TSRJC Coaching"
+        description="Structured full-day entrance exam preparation in English & Telugu medium — offline at Gajwel Campus or live online via Zoom — followed by free college exposure visits and admission counselling."
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Programs' }]}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={SITE_CONFIG.applyUrl}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg shadow-pink-600/30 transition-transform hover:-translate-y-0.5"
           >
-            Skill Courses for <span className="text-amber-500">TS &amp; AP Students</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-blue-100 max-w-2xl mx-auto mb-4"
+            Take Admission Now
+            <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+          </a>
+          <a
+            href={SITE_CONFIG.whatsappChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-white/12 hover:bg-white/20 border border-white/35 text-white font-semibold text-sm px-5 py-3 rounded-full transition-colors"
           >
-            Professional training programs, expert consultancy, and career-ready courses — designed for students and professionals in Telangana and Andhra Pradesh.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="inline-flex items-center gap-2 bg-blue-600/30 border border-blue-400/30 rounded-full px-4 py-2 mb-6"
-          >
-            <span className="text-xs font-semibold text-blue-200">📍 Serving Telangana &amp; Andhra Pradesh</span>
-          </motion.div>
-
-          {/* Search Bar */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="max-w-2xl mx-auto relative"
-          >
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search for courses, training, or consultancy..."
-                className="w-full pl-12 pr-4 py-4 rounded-full text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-lg text-lg"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          </motion.div>
+            <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-300" />
+            WhatsApp Channel
+          </a>
         </div>
-      </section>
+      </PageHeader>
 
-      {/* Categories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-slate-900 font-display">Explore Categories</h2>
-          <div className="flex items-center text-slate-500 text-sm font-medium">
-            <Filter className="w-4 h-4 mr-2" /> Filter
+      {/* Core Highlights Strip */}
+      <section className="py-6 bg-white border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div className="flex items-start gap-3 rounded-2xl bg-[#f5f7ff] border border-indigo-100 p-4">
+            <Video aria-hidden="true" className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-medium text-slate-muted">Class mode</p>
+              <p className="font-bold text-ink mt-0.5">{SITE_CONFIG.coaching.modesSummary}</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+            <Languages aria-hidden="true" className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-medium text-slate-muted">Medium</p>
+              <p className="font-bold text-ink mt-0.5">{SITE_CONFIG.coaching.mediumsSummary}</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 rounded-2xl bg-purple-50 border border-purple-100 p-4">
+            <Clock aria-hidden="true" className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-medium text-slate-muted">Schedule</p>
+              <p className="font-bold text-ink mt-0.5 tabular-nums">45 days · 8:00 AM – 8:30 PM</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 rounded-2xl bg-orange-50 border border-orange-100 p-4">
+            <Users aria-hidden="true" className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-medium text-slate-muted">One-time fee</p>
+              <p className="font-bold text-ink mt-0.5 tabular-nums">{SITE_CONFIG.coaching.feeDisplay} (no tuition fee)</p>
+            </div>
           </div>
         </div>
-        
-        <div className="flex overflow-x-auto pb-4 gap-4 hide-scrollbar">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`flex-shrink-0 px-6 py-3 rounded-full font-medium transition-all ${
-              activeCategory === 'all' 
-                ? 'bg-blue-900 text-white shadow-md' 
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
-            }`}
-          >
-            All Programs
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`flex-shrink-0 flex items-center px-6 py-3 rounded-full font-medium transition-all ${
-                activeCategory === cat.id 
-                  ? 'bg-blue-900 text-white shadow-md' 
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
-              }`}
-            >
-              <cat.icon className="w-4 h-4 mr-2" />
-              {cat.name}
-            </button>
-          ))}
-        </div>
       </section>
 
-      {/* Course Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredCourses.map((course, index) => (
-            <motion.div
-              key={course.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group flex flex-col"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={course.image}
-                  alt={course.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-blue-900 uppercase tracking-wider shadow-sm">
-                  {categories.find(c => c.id === course.category)?.name}
-                </div>
-              </div>
-              
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 font-display line-clamp-2">{course.title}</h3>
-                <p className="text-slate-600 text-sm mb-6 line-clamp-2 flex-grow">{course.description}</p>
-                
-                <div className="flex items-center justify-between text-sm text-slate-500 mb-6 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <div className="flex items-center">
-                    <Clock className="w-4 h-4 mr-1.5 text-amber-500" />
-                    <span className="font-medium">{course.duration}</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Monitor className="w-4 h-4 mr-1.5 text-blue-500" />
-                    <span className="font-medium">{course.mode}</span>
-                  </div>
-                </div>
-                
-                <Link
-                  href={`/education/${course.id}`}
-                  className="w-full block text-center bg-blue-50 text-blue-900 hover:bg-blue-900 hover:text-white font-semibold py-3 rounded-xl transition-colors duration-300"
+      {/* 4 Vibrant Course Artwork Cards */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-7 h-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                Choose Your Coaching Program
+              </h2>
+            </div>
+            <p className="text-sm text-slate-muted">Every batch includes free college exposure visits &amp; admission counselling.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SITE_CONFIG.courses.map((course) => {
+              const meta = cardMeta[course.id as keyof typeof cardMeta];
+              const Icon = meta.icon;
+              return (
+                <article
+                  key={course.id}
+                  className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-0.5 flex flex-col justify-between"
                 >
-                  View Details & Enroll
-                </Link>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-        
-        {filteredCourses.length === 0 && (
-          <div className="text-center py-20">
-            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-slate-400" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">No programs found</h3>
-            <p className="text-slate-500">Try adjusting your search or category filter.</p>
+                  <div>
+                    <div className="relative h-44 overflow-hidden text-white flex flex-col justify-end p-6">
+                      <Image
+                        src={meta.image}
+                        alt={`${course.name} coaching`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+                      <div className="relative z-10 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                            <Icon aria-hidden="true" className="w-6 h-6" />
+                          </div>
+                          <div>
+                            <h3 className="font-display text-2xl font-extrabold leading-none">{course.name}</h3>
+                            <p className="text-xs text-white/90 mt-1">{course.fullName}</p>
+                          </div>
+                        </div>
+                        <span className="text-xs font-extrabold bg-amber-300 text-slate-950 px-3 py-1 rounded-full shrink-0 tabular-nums">
+                          45 Days
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-6 space-y-3">
+                      <p className="text-sm text-slate-body">
+                        <strong className="font-semibold text-ink">Eligibility:</strong> {course.audience}
+                      </p>
+                      <p className="text-sm text-slate-body">
+                        <strong className="font-semibold text-ink">Target seats:</strong> {course.outcome}
+                      </p>
+                      <p className="text-sm text-slate-body">
+                        <strong className="font-semibold text-ink">Subjects:</strong> {course.subjects}
+                      </p>
+                      <ul className="space-y-2 pt-2">
+                        {course.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2.5 text-sm text-slate-body">
+                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                              <Check aria-hidden="true" className="w-3.5 h-3.5" />
+                            </span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={SITE_CONFIG.applyUrl}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-bold text-sm py-3 px-4 rounded-full shadow-md"
+                    >
+                      Take Admission Now
+                      <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+                    </a>
+                    <Link
+                      href={`/education/${course.id}`}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 border border-slate-300 hover:bg-slate-50 text-ink font-semibold text-sm py-3 px-4 rounded-full"
+                    >
+                      Full Syllabus &amp; FAQ
+                      <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        )}
+        </div>
+      </section>
+
+      {/* Side-by-side comparison */}
+      <section className="py-12 sm:py-16 bg-[#f5f7ff]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-7 h-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                Quick Comparison
+              </h2>
+            </div>
+            <p className="text-sm text-slate-muted mb-6">Compare all 4 active entrance coaching batches at a glance.</p>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse min-w-[680px]">
+                <thead className="bg-gradient-to-r from-[#071436] to-[#1e1b5e] text-white text-xs font-bold">
+                  <tr>
+                    <th className="py-4 px-5">Course</th>
+                    <th className="py-4 px-5">Who Should Join</th>
+                    <th className="py-4 px-5">Subjects</th>
+                    <th className="py-4 px-5">Duration</th>
+                    <th className="py-4 px-5">Fee</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {SITE_CONFIG.courses.map((c) => (
+                    <tr key={c.id} className="hover:bg-[#f5f7ff] transition-colors">
+                      <td className="py-4 px-5 font-extrabold text-ink">{c.name}</td>
+                      <td className="py-4 px-5 text-slate-body">{c.audience}</td>
+                      <td className="py-4 px-5 text-slate-body">{c.subjects}</td>
+                      <td className="py-4 px-5 font-semibold text-ink tabular-nums">45 Days</td>
+                      <td className="py-4 px-5 font-bold text-emerald-700 tabular-nums">{SITE_CONFIG.coaching.feeDisplay} one-time</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Daily Timings & Bonuses */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-4">
+              <h3 className="font-display text-2xl font-extrabold text-ink">Daily Coaching Timings</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {SITE_CONFIG.coaching.schedule.map((slot, idx) => {
+                  const meta = scheduleMeta[idx];
+                  const Icon = meta.icon;
+                  return (
+                    <div key={slot.label} className={`rounded-2xl border p-4 space-y-2 ${meta.tint}`}>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${meta.iconBg}`}>
+                        <Icon aria-hidden="true" className="w-5 h-5" />
+                      </div>
+                      <p className="text-xs font-bold text-slate-muted">{slot.label}</p>
+                      <p className="font-display text-lg font-extrabold text-ink tabular-nums">{slot.time}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#071436] to-[#2e1065] text-white p-6 space-y-4 shadow-xl">
+              <h3 className="font-display text-xl font-extrabold flex items-center gap-2">
+                <Bus aria-hidden="true" className="w-5 h-5 text-amber-300" />
+                Free Bonuses Included
+              </h3>
+              <ul className="space-y-3 text-sm text-blue-50">
+                {SITE_CONFIG.coaching.bonuses.map((b) => (
+                  <li key={b.title} className="flex items-start gap-2.5">
+                    <Check aria-hidden="true" className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-white">{b.title}</p>
+                      <p className="text-xs text-blue-100/85 mt-0.5">{b.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-amber-300 font-semibold pt-2 border-t border-white/15 flex items-center gap-2 tabular-nums">
+                <Phone aria-hidden="true" className="w-3.5 h-3.5" />
+                {SITE_CONFIG.phones[0].display} / {SITE_CONFIG.phones[1].display}
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

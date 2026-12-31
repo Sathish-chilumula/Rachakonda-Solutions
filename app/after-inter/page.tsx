@@ -1,299 +1,224 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  Calculator, Stethoscope, BarChart2, BookOpen,
-  ChevronRight, ArrowRight, Phone, Calendar,
-  CheckCircle, AlertCircle, Lightbulb, GraduationCap, Star
-} from 'lucide-react';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ArrowRight, Calculator, Stethoscope, Briefcase, BookOpen, Lightbulb } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 type StreamKey = 'MPC' | 'BiPC' | 'CEC' | 'HEC';
 
-const streamData: Record<StreamKey, {
-  icon: React.ElementType;
-  color: string;
-  tabBg: string;
-  tabText: string;
-  activeBg: string;
-  desc: string;
-  options: { title: string; desc: string; exam?: string; icon: React.ElementType }[];
-}> = {
+const streamOptions: Record<
+  StreamKey,
+  {
+    icon: React.ElementType;
+    gradient: string;
+    pill: string;
+    summary: string;
+    coachingId?: string;
+    options: { title: string; exam: string; desc: string }[];
+  }
+> = {
   MPC: {
     icon: Calculator,
-    color: 'blue',
-    tabBg: 'bg-blue-50',
-    tabText: 'text-blue-700',
-    activeBg: 'bg-blue-600',
-    desc: 'MPC opens doors to engineering, technology, and science careers.',
+    gradient: 'from-blue-600 to-indigo-700',
+    pill: 'bg-blue-50 text-blue-700 border-blue-200',
+    summary: 'Engineering, technology, architecture, pure sciences, and defence careers.',
+    coachingId: 'eapcet',
     options: [
-      { title: 'Engineering (B.Tech)', desc: 'Top choice for MPC students. 4-year degree in CS, ECE, Civil, Mechanical & more.', exam: 'TS EAMCET / AP EAMCET / JEE Main', icon: Calculator },
-      { title: 'B.Sc (Mathematics / Physics / CS)', desc: 'Pure science degree. Great foundation for research, teaching or MSc/PhD.', exam: 'No entrance usually', icon: Star },
-      { title: 'BCA (Computer Applications)', desc: 'Software-focused degree. Entry into IT industry in 3 years.', exam: 'Direct / entrance based', icon: Calculator },
-      { title: 'NIT / IIT via JEE Advanced', desc: 'Premium engineering institutions. Highly competitive national-level exam.', exam: 'JEE Main → JEE Advanced', icon: Star },
-      { title: 'Architecture (B.Arch)', desc: 'Design & construction of buildings. 5-year professional degree.', exam: 'NATA / JEE Paper 2', icon: Calculator },
-      { title: 'Defence Services', desc: 'NDA for Navy/Air Force/Army. Written exam + SSB interview.', exam: 'NDA Exam (UPSC)', icon: GraduationCap },
+      { title: 'Engineering (B.Tech / B.E.)', exam: 'TG & AP EAPCET / JEE Main', desc: '4-year degrees in CSE, AI/ML, Data Science, ECE, EEE, Mechanical & Civil.' },
+      { title: 'B.Sc (Maths / Physics / CS)', exam: 'DOST / Direct Merit', desc: '3-year degree leading to IT, research, teaching, MCA or M.Sc.' },
+      { title: 'BCA (Computer Applications)', exam: 'DOST / Merit', desc: 'Software-focused undergraduate track for IT industry entry.' },
+      { title: 'Architecture (B.Arch)', exam: 'NATA / JEE Paper 2', desc: '5-year architectural design and construction degree.' },
+      { title: 'Defence Services (NDA)', exam: 'UPSC NDA', desc: 'Direct entry pathway to Indian Army, Navy & Air Force academies.' },
+      { title: 'Commercial Pilot / Merchant Navy', exam: 'DGCA / IMU-CET', desc: 'Specialized aviation and maritime engineering careers.' },
     ],
   },
   BiPC: {
     icon: Stethoscope,
-    color: 'teal',
-    tabBg: 'bg-teal-50',
-    tabText: 'text-teal-700',
-    activeBg: 'bg-teal-600',
-    desc: 'BiPC students lead in healthcare, life sciences, and agriculture.',
+    gradient: 'from-emerald-600 to-teal-700',
+    pill: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    summary: 'Medicine, dentistry, pharmacy, agriculture, nursing, and life sciences.',
+    coachingId: 'neet',
     options: [
-      { title: 'MBBS (Medicine)', desc: 'Most sought-after BiPC course. 5.5 year degree to become a doctor.', exam: 'NEET UG', icon: Stethoscope },
-      { title: 'B.Pharmacy', desc: '4-year professional pharmacy degree. Good scope in hospitals & pharma industry.', exam: 'TS / AP EAMCET', icon: Stethoscope },
-      { title: 'B.Sc Nursing', desc: '4-year nursing degree. High demand domestically & internationally.', exam: 'TS / AP EAMCET', icon: Stethoscope },
-      { title: 'BDS (Dental)', desc: 'Dentistry degree. 5-year course with strong job market.', exam: 'NEET UG', icon: Star },
-      { title: 'B.Sc Agriculture', desc: '4-year agriculture degree. Growing field with government job opportunities.', exam: 'TS / AP EAMCET', icon: BookOpen },
-      { title: 'B.Sc Biotechnology', desc: 'Cutting-edge field combining biology & technology. Good for research.', exam: 'Direct admission', icon: Star },
+      { title: 'MBBS / BDS / AYUSH', exam: 'NEET UG', desc: 'Medical, dental, and AYUSH degrees across government & private colleges.' },
+      { title: 'B.Pharmacy / Pharm.D', exam: 'TG & AP EAPCET', desc: 'Pharmaceutical industry, hospital pharmacy & clinical research careers.' },
+      { title: 'B.Sc Agriculture / Horticulture', exam: 'TG & AP EAPCET', desc: 'Strong public-sector, research & agri-business opportunities.' },
+      { title: 'B.Sc Nursing & Allied Health', exam: 'EAPCET / State Counselling', desc: 'High domestic and international healthcare demand.' },
+      { title: 'B.Sc Biotechnology / Microbiology', exam: 'DOST / Merit', desc: 'Lab research, genetics & pharmaceutical careers.' },
+      { title: 'Physiotherapy (BPT) & Nutrition', exam: 'State Merit / University', desc: 'Sports medicine, hospitals & clinical wellness careers.' },
     ],
   },
   CEC: {
-    icon: BarChart2,
-    color: 'amber',
-    tabBg: 'bg-amber-50',
-    tabText: 'text-amber-700',
-    activeBg: 'bg-amber-500',
-    desc: 'CEC opens paths in commerce, management, law, and civil services.',
+    icon: Briefcase,
+    gradient: 'from-purple-600 to-pink-600',
+    pill: 'bg-purple-50 text-purple-700 border-purple-200',
+    summary: 'Commerce, chartered accountancy, management, finance, and law.',
     options: [
-      { title: 'B.Com (Commerce)', desc: '3-year commerce degree. Foundation for CA, MBA, banking careers.', exam: 'Direct admission', icon: BarChart2 },
-      { title: 'BBA (Business Administration)', desc: '3-year management degree. MBA pathway, corporate sector entry.', exam: 'Direct / UGAT', icon: BarChart2 },
-      { title: 'CA Foundation', desc: 'Chartered Accountancy — most prestigious commerce qualification.', exam: 'CA Foundation (ICAI)', icon: Star },
-      { title: 'CS Foundation', desc: 'Company Secretary qualification. Corporate governance & legal compliance.', exam: 'CS Foundation (ICSI)', icon: Star },
-      { title: 'B.Com (Computer Applications)', desc: 'Commerce + IT skills. Growing demand in fintech & banking sector.', exam: 'Direct admission', icon: Calculator },
-      { title: 'LLB / Law Integrated', desc: '5-year integrated law program (BA LLB / BBA LLB). Legal career path.', exam: 'CLAT / TS LAWCET / AP LAWCET', icon: BookOpen },
+      { title: 'B.Com / B.Com (Computers)', exam: 'DOST / Merit', desc: 'Strong base for accounting, fintech, banking & MBA.' },
+      { title: 'BBA (Business Administration)', exam: 'DOST / Entrance', desc: 'Management, HR, marketing & corporate operations.' },
+      { title: 'CA / CS / CMA Foundation', exam: 'ICAI / ICSI / ICMAI', desc: 'Top-tier professional finance & governance qualifications.' },
+      { title: '5-Year Integrated Law', exam: 'CLAT / TG & AP LAWCET', desc: 'BA LLB or BBA LLB legal career track.' },
     ],
   },
   HEC: {
     icon: BookOpen,
-    color: 'purple',
-    tabBg: 'bg-purple-50',
-    tabText: 'text-purple-700',
-    activeBg: 'bg-purple-600',
-    desc: 'HEC opens doors to arts, law, education, and social sciences.',
+    gradient: 'from-orange-500 to-amber-600',
+    pill: 'bg-orange-50 text-orange-700 border-orange-200',
+    summary: 'Arts, law, journalism, psychology, social work, and civil services foundations.',
     options: [
-      { title: 'BA (Arts / Social Sciences)', desc: '3-year arts degree in History, Political Science, Sociology, Psychology etc.', exam: 'Direct admission', icon: BookOpen },
-      { title: 'LLB / Integrated Law', desc: '5-year integrated law program. Premier legal career path.', exam: 'CLAT / TS LAWCET / AP LAWCET', icon: BookOpen },
-      { title: 'Journalism & Mass Comm.', desc: 'BA Journalism / BMM. Career in media, PR, digital content creation.', exam: 'Direct / Entrance based', icon: Star },
-      { title: 'Psychology (B.Sc/BA)', desc: 'Growing field. Leads to counseling, clinical psychology, HR.', exam: 'Direct admission', icon: Lightbulb },
-      { title: 'Social Work (BSW)', desc: '3-year degree in social welfare & development. NGO/Govt sector.', exam: 'Direct admission', icon: GraduationCap },
-      { title: 'Teaching (B.Ed Prep)', desc: 'BA/B.Sc first, then B.Ed. Career in teaching via TET/DSC in TS/AP.', exam: 'TS TET / AP TET after B.Ed', icon: GraduationCap },
+      { title: 'BA (History / Polity / Economics)', exam: 'DOST / Merit', desc: 'Classic undergraduate foundation for UPSC, TGPSC & APPSC.' },
+      { title: '5-Year Integrated Law', exam: 'CLAT / TG & AP LAWCET', desc: 'Litigation, judiciary, corporate & constitutional law.' },
+      { title: 'Journalism & Mass Comm.', exam: 'University / Merit', desc: 'Media, digital content, PR & broadcasting.' },
+      { title: 'Psychology & Social Work', exam: 'DOST / Merit', desc: 'Counselling, HR, NGOs & public health careers.' },
     ],
   },
 };
 
-const vocationalOptions = [
-  { title: 'Diploma in Computer Applications', duration: '1 Year', outcome: 'IT/Office jobs' },
-  { title: 'Fashion Design Diploma', duration: '1–2 Years', outcome: 'Fashion industry' },
-  { title: 'Hotel Management Diploma', duration: '1–3 Years', outcome: 'Hospitality sector' },
-  { title: 'Animation & Multimedia', duration: '1–2 Years', outcome: 'Media & Gaming' },
-  { title: 'Automobile Engineering', duration: '1 Year', outcome: 'Auto industry jobs' },
-  { title: 'Healthcare Assistant', duration: '6M–1 Year', outcome: 'Hospitals & Clinics' },
-];
-
-const examTimeline = [
-  { exam: 'TS EAMCET', month: 'May (approx)', body: 'JNTU Hyderabad', stream: 'MPC / BiPC' },
-  { exam: 'AP EAMCET', month: 'May (approx)', body: 'APSCHE', stream: 'MPC / BiPC' },
-  { exam: 'NEET UG', month: 'May (National)', body: 'NTA', stream: 'BiPC' },
-  { exam: 'JEE Main', month: 'Jan & Apr', body: 'NTA', stream: 'MPC' },
-  { exam: 'TS POLYCET', month: 'April (approx)', body: 'SBTET TS', stream: 'All streams' },
-  { exam: 'CLAT', month: 'December', body: 'NLU Consortium', stream: 'CEC / HEC' },
+const skillOptions = [
+  { title: 'Web & Software Design', duration: '6 Months', desc: 'UI/UX, frontend, and app development foundations.' },
+  { title: 'Digital Marketing & Media', duration: '3–6 Months', desc: 'SEO, social media, video editing & content production.' },
+  { title: 'Hotel Management & Hospitality', duration: '1–3 Years', desc: 'Travel, tourism, aviation & hospitality careers.' },
+  { title: 'Healthcare & Lab Technician', duration: '6–12 Months', desc: 'Fast entry into hospitals and diagnostic centres.' },
 ];
 
 export default function AfterInterPage() {
-  const [activeStream, setActiveStream] = useState<StreamKey>('MPC');
-
-  const current = streamData[activeStream];
-  const Icon = current.icon;
+  const [stream, setStream] = useState<StreamKey>('MPC');
+  const current = streamOptions[stream];
 
   return (
-    <main className="min-h-screen bg-white font-sans">
-      {/* ── Hero ── */}
-      <section className="bg-blue-600 text-white py-20 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="flex justify-center gap-3 mb-6">
-              <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">After Intermediate</span>
-              <span className="bg-amber-400 text-amber-900 text-xs font-semibold px-3 py-1 rounded-full">TS & AP Students</span>
-            </motion.div>
-            <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-              What to Do After Intermediate?
-            </motion.h1>
-            <motion.p variants={fadeUp} className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mb-8">
-              Explore all career options after 12th based on your stream — MPC, BiPC, CEC, or HEC. Tailored for Telangana & AP students.
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-              <Link href="#options" className="bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold px-6 py-3 rounded-xl transition-all">
-                Explore My Options ↓
-              </Link>
-              <Link href="/contact" className="bg-white/20 hover:bg-white/30 text-white font-semibold px-6 py-3 rounded-xl border border-white/30 transition-all">
-                Free Counseling Call
-              </Link>
-            </motion.div>
-          </motion.div>
+    <div className="bg-white text-ink">
+      <PageHeader
+        sectionLabel="Student Pathway · After Intermediate"
+        title="Career Options After Intermediate"
+        description="Switch between MPC, BiPC, CEC & HEC streams to compare degrees, entrance exams, and active 45-day coaching programs."
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'After Intermediate' }]}
+      >
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/education/eapcet"
+            className="bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg"
+          >
+            EAPCET Coaching
+          </Link>
+          <Link
+            href="/education/neet"
+            className="bg-white/12 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold px-5 py-2.5 rounded-full"
+          >
+            NEET Coaching
+          </Link>
         </div>
-      </section>
+      </PageHeader>
 
-      {/* ── Tabbed Stream Options ── */}
-      <section id="options" className="py-20 px-4 bg-slate-50">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="text-center mb-10">
-              <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">Stream-wise Career Guide</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Options Based on Your Stream</h2>
-              <p className="text-slate-500 mt-3">Select your intermediate stream to see personalized career pathways.</p>
-            </motion.div>
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div role="tablist" aria-label="Select intermediate stream" className="flex flex-wrap gap-2.5">
+            {(Object.keys(streamOptions) as StreamKey[]).map((key) => {
+              const Icon = streamOptions[key].icon;
+              const active = stream === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStream(key)}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
+                    active
+                      ? `bg-gradient-to-r ${streamOptions[key].gradient} text-white shadow-md`
+                      : 'bg-[#f5f7ff] text-slate-body border border-slate-200 hover:border-purple-300'
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="w-4 h-4" />
+                  {key}
+                </button>
+              );
+            })}
+          </div>
 
-            {/* Tab Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-3 mb-10">
-              {(Object.keys(streamData) as StreamKey[]).map((key) => {
-                const SIcon = streamData[key].icon;
-                const isActive = activeStream === key;
-                return (
-                  <button
-                    key={key}
-                    onClick={() => setActiveStream(key)}
-                    className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all shadow-sm ${
-                      isActive
-                        ? `${streamData[key].activeBg} text-white shadow-md scale-105`
-                        : `${streamData[key].tabBg} ${streamData[key].tabText} hover:scale-105`
-                    }`}
-                  >
-                    <SIcon className="w-4 h-4" /> {key}
-                  </button>
-                );
-              })}
-            </motion.div>
-
-            {/* Tab Content */}
+          <AnimatePresence mode="wait">
             <motion.div
-              key={activeStream}
-              initial={{ opacity: 0, y: 20 }}
+              key={stream}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16 }}
+              className="rounded-3xl border border-slate-200 bg-[#f5f7ff] p-6 sm:p-8 space-y-6"
             >
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`p-2 rounded-xl ${current.tabBg}`}>
-                    <Icon className={`w-6 h-6 ${current.tabText}`} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-800 text-xl">{activeStream} Stream Options</h3>
-                    <p className="text-slate-500 text-sm">{current.desc}</p>
-                  </div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-indigo-100">
+                <div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                    {stream} Stream Pathways
+                  </h2>
+                  <p className="text-sm text-slate-body mt-1">{current.summary}</p>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {current.options.map((opt, i) => {
-                    const OIcon = opt.icon;
-                    return (
-                      <div key={i} className="rounded-xl border border-slate-100 bg-slate-50 p-4 hover:shadow-sm transition-shadow">
-                        <div className="flex items-center gap-2 mb-2">
-                          <OIcon className={`w-4 h-4 ${current.tabText}`} />
-                          <h4 className="font-semibold text-slate-800 text-sm">{opt.title}</h4>
-                        </div>
-                        <p className="text-xs text-slate-500 mb-3 leading-relaxed">{opt.desc}</p>
-                        {opt.exam && (
-                          <div className={`text-xs font-medium px-2 py-1 rounded-lg ${current.tabBg} ${current.tabText} inline-block`}>
-                            📝 {opt.exam}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                {current.coachingId && (
+                  <Link
+                    href={`/education/${current.coachingId}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-purple-700 hover:text-pink-600 shrink-0"
+                  >
+                    Join {current.coachingId.toUpperCase()} coaching
+                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {current.options.map((opt) => (
+                  <div key={opt.title} className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-2.5">
+                    <span className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${current.pill}`}>
+                      {opt.exam}
+                    </span>
+                    <h3 className="font-display font-bold text-ink text-lg leading-snug">{opt.title}</h3>
+                    <p className="text-xs text-slate-body leading-relaxed">{opt.desc}</p>
+                  </div>
+                ))}
               </div>
             </motion.div>
-          </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
-      {/* ── Vocational Alternatives ── */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="text-center mb-10">
-              <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">Skill-Based Paths</span>
-              <h2 className="text-3xl font-bold text-slate-900 mt-2">Vocational & Diploma Alternatives</h2>
-              <p className="text-slate-500 mt-3">Not interested in a traditional degree? These short-term courses offer great career prospects.</p>
-            </motion.div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {vocationalOptions.map((v, i) => (
-                <motion.div key={i} variants={fadeUp} className="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:shadow-sm transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
-                    <Lightbulb className="w-5 h-5 text-teal-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-800 text-sm">{v.title}</h4>
-                    <p className="text-xs text-slate-500">{v.duration} • {v.outcome}</p>
-                  </div>
-                </motion.div>
-              ))}
+      {/* Skill Alternatives */}
+      <section className="py-12 sm:py-16 bg-[#f5f7ff]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-7 h-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                Skill &amp; Vocational Alternatives
+              </h2>
             </div>
-          </motion.div>
-        </div>
-      </section>
+            <p className="text-sm text-slate-muted">Practical short-term courses alongside or instead of a traditional degree.</p>
+          </div>
 
-      {/* ── Entrance Exam Timeline ── */}
-      <section className="py-20 px-4 bg-slate-50">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="text-center mb-10">
-              <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">Important Exams</span>
-              <h2 className="text-3xl font-bold text-slate-900 mt-2">Entrance Exam Calendar</h2>
-              <p className="text-slate-400 text-sm mt-2">
-                {/* TODO: Update with official 2025-26 exam dates from NTA, JNTU, APSCHE websites */}
-                Approximate months shown — verify official dates before applying
-              </p>
-            </motion.div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {examTimeline.map((e, i) => (
-                <motion.div key={i} variants={fadeUp} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md transition-shadow">
-                  <div className="flex items-start justify-between mb-3">
-                    <Calendar className="w-6 h-6 text-blue-600" />
-                    <span className="text-xs bg-blue-50 text-blue-700 font-semibold px-2 py-1 rounded-full">{e.stream}</span>
-                  </div>
-                  <h3 className="font-bold text-slate-800 text-lg mb-1">{e.exam}</h3>
-                  <p className="text-xs text-slate-500 mb-1">Conducted by: {e.body}</p>
-                  <div className="flex items-center gap-1 mt-2">
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-500" />
-                    <span className="text-xs text-amber-600 font-medium">{e.month}</span>
-                  </div>
-                </motion.div>
-              ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {skillOptions.map((s) => (
+              <div key={s.title} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-xs">
+                <Lightbulb aria-hidden="true" className="w-5 h-5 text-amber-500" />
+                <h3 className="font-bold text-ink text-sm">{s.title}</h3>
+                <p className="text-[11px] font-semibold text-purple-700">{s.duration}</p>
+                <p className="text-xs text-slate-body leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl bg-gradient-to-r from-[#071436] via-[#122668] to-[#2e1065] text-white p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold">Confused Between Rank, Branch &amp; College?</h3>
+              <p className="text-sm text-blue-100 mt-1">Free college exposure visits &amp; admission counselling included with every batch.</p>
             </div>
-          </motion.div>
+            <a
+              href={SITE_CONFIG.applyUrl}
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg shrink-0"
+            >
+              Take Admission Now
+              <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
-
-      {/* ── CTA ── */}
-      <section className="py-20 px-4 bg-gradient-to-br from-blue-600 to-teal-600 text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6">
-              <Phone className="w-8 h-8 text-white" />
-            </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-4">Confused About Your Next Step?</motion.h2>
-            <motion.p variants={fadeUp} className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-              Our counselors help TS/AP intermediate students find the right course, college & career path — completely free.
-            </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/contact" className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold px-8 py-4 rounded-xl text-lg transition-all shadow-lg">
-                Book a Free Counseling Call <ArrowRight className="w-5 h-5" />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-    </main>
+    </div>
   );
 }

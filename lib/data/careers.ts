@@ -109,7 +109,7 @@ export const JOB_ROLES: JobRole[] = [
     priorityRequirement: 'Teaching Experience Priority',
     genderNeeded: 'Male/Female',
     department: 'Academics & Training',
-    description: 'Deliver engaging subject tuition, competitive entrance exam coaching (EAMCET, POLYCET, foundational science/math), and student mentorship.',
+    description: 'Deliver engaging subject tuition, competitive entrance exam coaching (EAPCET, NEET, POLYCET, TSRJC, foundational science/math), and student mentorship.',
   },
   {
     id: 'graphic-designers',
@@ -129,9 +129,9 @@ export const HIRING_OVERVIEW = {
   salaryNote: 'Based on experience (Higher salary negotiable for deserving candidates)',
   perks: ['PF (Provident Fund)', 'ESI (Employee State Insurance)', 'Performance Incentives', 'Annual Increments'],
   dressCode: 'Mandatory Professional Dress Code',
-  officeTimings: '9:00 AM to 5:30 PM',
-  headOfficeAddress: 'Rachakonda Solutions, Prashantha Complex 2nd & 3rd Floor, Above LIC Office, Beside Gajwel Bus Stand Main Road, Gajwel, Telangana — 502278',
-  contactNumbers: ['+91 9640333313', '08454315303'],
+  officeTimings: 'Morning Study 8:00–9:00 AM | Classes 9:00 AM–5:00 PM | Evening Study 5:00–8:30 PM',
+  headOfficeAddress: 'Rachakonda Solutions Private Limited, Prashantha Complex, 2nd & 3rd Floor, Above SBI Bank, Beside Gajwel Bus Stand, Gajwel - 502278, Telangana',
+  contactNumbers: ['+91 96403 33313', '08454-315303'],
   hrEmail: 'hr@rachakondasolutions.com',
-  interviewDateStatus: 'Interview Dates Announcing Very Soon (Walk-in & Shortlisted Call)',
+  interviewDateStatus: 'Recruitment drive completed — send resumes for future openings',
 };

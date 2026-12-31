@@ -1,20 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Phone, Mail, MapPin, Send, CheckCircle2, GraduationCap, Clock, ExternalLink, Navigation, Compass } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Clock, ArrowUpRight, MessageCircle } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Valid email is required'),
-  phone: z.string().min(10, 'Valid 10-digit phone number is required'),
-  state: z.enum(['Telangana', 'Andhra Pradesh', 'Other'], {
-    message: 'Please select your state',
-  }),
-  subject: z.string().min(5, 'Subject is required'),
+  email: z.string().email('Please enter a valid email address'),
+  phone: z.string().min(10, 'Please enter a valid 10-digit phone number'),
+  state: z.enum(['Telangana', 'Andhra Pradesh', 'Other'], { message: 'Please select your state' }),
+  subject: z.string().min(3, 'Please enter a topic or course'),
   message: z.string().min(10, 'Message must be at least 10 characters'),
 });
 
@@ -23,322 +22,227 @@ type FormData = z.infer<typeof formSchema>;
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<FormData>({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
+    defaultValues: { state: 'Telangana' },
   });
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-
-      if (!res.ok) {
-        throw new Error('Failed to submit form');
-      }
-
+      if (!res.ok) throw new Error('Failed to submit form');
       setSubmitSuccess(true);
       reset();
-      setTimeout(() => setSubmitSuccess(false), 7000);
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('Failed to send message. Please try again or call us at +91 9640333313.');
+    } catch {
+      setSubmitError(
+        `We could not send your enquiry right now. Please call ${SITE_CONFIG.phones[0].display} or ${SITE_CONFIG.phones[1].display}.`
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-20">
-
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-10 sm:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center opacity-15" style={{ backgroundImage: "url('/images/abstract_education_bg.webp')" }} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 bg-blue-600/20 border border-blue-500/30 rounded-full px-3.5 py-1.5 mb-4"
-          >
-            <MapPin className="w-3.5 h-3.5 text-blue-400" />
-            <span className="text-xs sm:text-sm font-semibold text-blue-300">Head Office: Gajwel, Telangana | Serving TS &amp; AP</span>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-2xl sm:text-4xl md:text-5xl font-black mb-3 font-display tracking-tight"
-          >
-            Connect With <span className="text-amber-400">Our Counselors</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-sm sm:text-lg text-blue-100 max-w-2xl mx-auto font-medium"
-          >
-            Have questions regarding college admissions, entrance exams, or career choices? Visit our campus or get in touch below.
-          </motion.p>
+    <div className="bg-white text-ink">
+      <PageHeader
+        sectionLabel="Admissions & Counselling Desk"
+        title="Contact & Visit Gajwel Campus"
+        description="Speak with our counsellors about EAPCET, NEET, POLYCET, or TSRJC coaching, guided college exposure visits, and free admission counselling."
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href={SITE_CONFIG.applyUrl} className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg">
+            Take Admission Now <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+          </a>
+          <a href={SITE_CONFIG.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/12 hover:bg-white/20 border border-white/35 text-white font-semibold text-sm px-5 py-3 rounded-full">
+            <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-300" /> WhatsApp Channel
+          </a>
+          <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 hover:brightness-110 text-white font-semibold text-sm px-5 py-3 rounded-full shadow-md">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            Instagram
+          </a>
         </div>
-      </section>
+      </PageHeader>
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <aside className="lg:col-span-5 space-y-6">
+            <div className="rounded-3xl border border-slate-200 bg-[#f5f7ff] p-6 space-y-5">
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                  <MapPin aria-hidden="true" className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-bold text-ink text-sm">{SITE_CONFIG.legalName}</h2>
+                  <p className="text-sm text-slate-body mt-1 leading-relaxed">
+                    {SITE_CONFIG.campus.line1},<br />
+                    {SITE_CONFIG.campus.line2},<br />
+                    {SITE_CONFIG.campus.line3}
+                  </p>
+                  <a href={SITE_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline mt-2">
+                    Open Google Maps <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
 
-          {/* Contact Info Sidebar */}
-          <div className="lg:col-span-1 space-y-4 sm:space-y-6">
-            
-            {/* Main Office Card */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xs border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
-                <Compass className="w-5 h-5 text-blue-600" /> Office &amp; Campus Location
-              </h3>
-              
-              <div className="space-y-6">
-                {/* Address */}
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-50 rounded-2xl flex items-center justify-center shrink-0 border border-teal-100">
-                    <MapPin className="w-5 h-5 text-teal-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Rachakonda Solutions</h4>
-                    <p className="text-slate-600 text-sm leading-relaxed font-medium">
-                      Prashantha Complex, 2nd &amp; 3rd Floor,<br />
-                      Above LIC office,<br />
-                      Beside Gajwel Bus Stand Main Road,<br />
-                      Gajwel, Telangana — 502278
-                    </p>
-                    <a
-                      href="https://maps.app.goo.gl/Udj1B5VZeBn2jo5dA?g_st=aw"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold transition-colors border border-blue-200/60"
-                    >
-                      <Navigation className="w-3.5 h-3.5" />
-                      Get Directions on Google Maps
-                      <ExternalLink className="w-3 h-3 ml-0.5" />
-                    </a>
+              <div className="flex items-start gap-3.5 pt-4 border-t border-indigo-100">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <Phone aria-hidden="true" className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-bold text-ink text-sm">Helplines</h2>
+                  <div className="flex flex-col gap-1 mt-1 tabular-nums">
+                    {SITE_CONFIG.phones.map((p) => (
+                      <a key={p.href} href={p.href} className="text-sm font-bold text-ink hover:text-purple-700">
+                        {p.display} <span className="text-xs font-normal text-slate-muted">({p.label})</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Phone */}
-                <div className="flex items-start gap-4 pt-4 border-t border-slate-100">
-                  <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center shrink-0 border border-blue-100">
-                    <Phone className="w-5 h-5 text-blue-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm mb-0.5">Phone &amp; WhatsApp</h4>
-                    <a href="tel:+919640333313" className="text-slate-700 hover:text-blue-600 text-sm font-semibold transition-colors">
-                      +91 9640333313
-                    </a>
-                    <p className="text-xs text-slate-400 mt-0.5">Call or WhatsApp for immediate assistance</p>
-                  </div>
+              <div className="flex items-start gap-3.5 pt-4 border-t border-indigo-100">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                  <Mail aria-hidden="true" className="w-5 h-5" />
                 </div>
+                <div>
+                  <h2 className="font-bold text-ink text-sm">Email</h2>
+                  <a href={`mailto:${SITE_CONFIG.email}`} className="text-sm font-medium text-slate-body hover:text-ink break-all mt-1 inline-block">
+                    {SITE_CONFIG.email}
+                  </a>
+                </div>
+              </div>
 
-                {/* Email */}
-                <div className="flex items-start gap-4 pt-4 border-t border-slate-100">
-                  <div className="w-10 h-10 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0 border border-amber-100">
-                    <Mail className="w-5 h-5 text-amber-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm mb-0.5">Email Inquiries</h4>
-                    <a href="mailto:contact@rachakondasolutions.com" className="text-slate-700 hover:text-blue-600 text-sm font-semibold transition-colors break-all">
-                      contact@rachakondasolutions.com
+              <div className="flex items-start gap-3.5 pt-4 border-t border-indigo-100">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-100 via-pink-100 to-purple-100 text-pink-600 flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-bold text-ink text-sm">Social Updates</h2>
+                  <div className="flex flex-wrap gap-3 mt-1.5 text-xs font-bold">
+                    <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-pink-600 hover:underline">
+                      {SITE_CONFIG.instagramHandle} <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </a>
+                    <a href={SITE_CONFIG.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-emerald-700 hover:underline">
+                      WhatsApp Channel <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Service Area Badge */}
-            <div className="bg-blue-50/70 border border-blue-200/80 rounded-3xl p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <GraduationCap className="w-5 h-5 text-blue-600" />
-                <h4 className="font-bold text-blue-900 text-sm">Focus Service Area</h4>
+            <div className="rounded-3xl bg-gradient-to-br from-[#071436] via-[#122668] to-[#2e1065] text-white p-6 space-y-4 shadow-xl">
+              <div className="flex items-center gap-2">
+                <Clock aria-hidden="true" className="w-4 h-4 text-amber-300" />
+                <h2 className="font-bold text-sm">Daily Coaching Schedule</h2>
               </div>
-              <p className="text-blue-950/80 text-sm leading-relaxed font-medium">
-                We specialize in student opportunities across all 33 districts of <strong>Telangana</strong> and 26 districts of <strong>Andhra Pradesh</strong>, covering TS EAMCET, AP EAPCET, POLYCET, TSPSC, APPSC, DOST, and national entrance exams.
-              </p>
-            </div>
-
-            {/* Hours */}
-            <div className="bg-slate-900 rounded-3xl p-6 text-white shadow-md">
-              <div className="flex items-center gap-2 mb-4">
-                <Clock className="w-5 h-5 text-amber-400" />
-                <h4 className="font-bold">Consulting Hours</h4>
-              </div>
-              <ul className="space-y-2 text-slate-300 text-sm font-medium">
-                <li className="flex justify-between py-1 border-b border-white/5">
-                  <span>Monday – Friday</span>
-                  <span className="font-bold text-white">9:00 AM – 6:30 PM</span>
-                </li>
-                <li className="flex justify-between py-1 border-b border-white/5">
-                  <span>Saturday</span>
-                  <span className="font-bold text-white">9:30 AM – 5:00 PM</span>
-                </li>
-                <li className="flex justify-between py-1">
-                  <span>Sunday</span>
-                  <span className="font-semibold text-amber-400">By Prior Appointment</span>
-                </li>
+              <ul className="divide-y divide-white/10 text-sm">
+                {SITE_CONFIG.coaching.schedule.map((slot) => (
+                  <li key={slot.label} className="py-2.5 flex items-center justify-between gap-3">
+                    <span className="text-blue-100">{slot.label}</span>
+                    <span className="font-bold text-white tabular-nums">{slot.time}</span>
+                  </li>
+                ))}
               </ul>
+              <p className="text-xs text-amber-200">Offline at Gajwel Campus &amp; Live Online Zoom · English &amp; Telugu Medium</p>
             </div>
+          </aside>
 
-          </div>
-
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xs border border-slate-200">
-              <h3 className="text-xl sm:text-3xl font-black text-slate-900 mb-1 sm:mb-2 font-display">Send Us a Message</h3>
-              <p className="text-slate-500 text-xs sm:text-base mb-6 sm:mb-8 font-medium">Fill out the form below. An academic counselor will contact you within 4 business hours.</p>
+          <div className="lg:col-span-7 space-y-8">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-2.5 mb-1">
+                <span className="w-7 h-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500" aria-hidden="true" />
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">Send an Enquiry</h2>
+              </div>
+              <p className="text-sm text-slate-muted mb-6">Ask about batches, Zoom classes, college exposure visits, or free admission counselling.</p>
 
               {submitSuccess ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-emerald-50 border border-emerald-200 rounded-3xl p-10 text-center"
-                >
-                  <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                  <h4 className="text-2xl font-black text-emerald-900 mb-2 font-display">Inquiry Received!</h4>
-                  <p className="text-emerald-700 font-medium max-w-md mx-auto">Thank you for reaching out. A Rachakonda Solutions career advisor will call or message you shortly.</p>
-                </motion.div>
+                <div role="status" aria-live="polite" className="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center space-y-3">
+                  <CheckCircle2 aria-hidden="true" className="w-10 h-10 text-emerald-600 mx-auto" />
+                  <h3 className="font-display text-2xl font-bold text-ink">Enquiry received</h3>
+                  <p className="text-sm text-slate-body max-w-md mx-auto">Thank you for contacting {SITE_CONFIG.shortName}. A counsellor will reach out shortly.</p>
+                  <button type="button" onClick={() => setSubmitSuccess(false)} className="mt-2 inline-flex px-5 py-2 rounded-full border border-emerald-300 text-emerald-700 text-sm font-bold hover:bg-white">
+                    Send another message
+                  </button>
+                </div>
               ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                  {/* Name + Email */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-bold text-slate-700 mb-2">Student / Parent Name *</label>
-                      <input
-                        {...register('name')}
-                        className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white text-sm font-medium"
-                        placeholder="e.g. Ramesh Kumar"
-                      />
-                      {errors.name && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.name.message}</p>}
+                      <label htmlFor="contact-name" className="block text-xs font-bold text-ink mb-1.5">Student / Parent name *</label>
+                      <input id="contact-name" autoComplete="name" {...register('name')} placeholder="e.g. Ramesh Kumar…" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm" />
+                      {errors.name && <p className="text-red-700 text-xs mt-1">{errors.name.message}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-slate-700 mb-2">Email Address *</label>
-                      <input
-                        {...register('email')}
-                        type="email"
-                        className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white text-sm font-medium"
-                        placeholder="you@example.com"
-                      />
-                      {errors.email && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.email.message}</p>}
+                      <label htmlFor="contact-email" className="block text-xs font-bold text-ink mb-1.5">Email address *</label>
+                      <input id="contact-email" type="email" spellCheck={false} autoComplete="email" {...register('email')} placeholder="you@example.com…" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm" />
+                      {errors.email && <p className="text-red-700 text-xs mt-1">{errors.email.message}</p>}
                     </div>
                   </div>
-
-                  {/* Phone + State */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-bold text-slate-700 mb-2">Mobile / WhatsApp Number *</label>
-                      <input
-                        {...register('phone')}
-                        className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white text-sm font-medium"
-                        placeholder="+91 98765 43210"
-                      />
-                      {errors.phone && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.phone.message}</p>}
+                      <label htmlFor="contact-phone" className="block text-xs font-bold text-ink mb-1.5">Mobile / WhatsApp number *</label>
+                      <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" {...register('phone')} placeholder="+91 98765 43210…" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm tabular-nums" />
+                      {errors.phone && <p className="text-red-700 text-xs mt-1">{errors.phone.message}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-slate-700 mb-2">Your State *</label>
-                      <select
-                        {...register('state')}
-                        className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white text-sm font-medium text-slate-700"
-                      >
-                        <option value="">Select your state</option>
+                      <label htmlFor="contact-state" className="block text-xs font-bold text-ink mb-1.5">State *</label>
+                      <select id="contact-state" {...register('state')} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm">
                         <option value="Telangana">Telangana</option>
                         <option value="Andhra Pradesh">Andhra Pradesh</option>
                         <option value="Other">Other State</option>
                       </select>
-                      {errors.state && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.state.message}</p>}
                     </div>
                   </div>
-
-                  {/* Subject */}
                   <div>
-                    <label className="block text-sm font-bold text-slate-700 mb-2">Counseling Interest / Topic *</label>
-                    <input
-                      {...register('subject')}
-                      className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white text-sm font-medium"
-                      placeholder="e.g. Guidance after 10th / TS EAMCET counseling / Govt job coaching"
-                    />
-                    {errors.subject && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.subject.message}</p>}
+                    <label htmlFor="contact-subject" className="block text-xs font-bold text-ink mb-1.5">Course or enquiry topic *</label>
+                    <input id="contact-subject" autoComplete="off" {...register('subject')} placeholder="e.g. EAPCET coaching / Free admission counselling…" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm" />
+                    {errors.subject && <p className="text-red-700 text-xs mt-1">{errors.subject.message}</p>}
                   </div>
-
-                  {/* Message */}
                   <div>
-                    <label className="block text-sm font-bold text-slate-700 mb-2">Your Message / Query *</label>
-                    <textarea
-                      {...register('message')}
-                      rows={4}
-                      className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-slate-50/70 focus:bg-white resize-none text-sm font-medium"
-                      placeholder="Tell us about your current qualification, target colleges, questions or preferred counseling time..."
-                    />
-                    {errors.message && <p className="text-red-500 text-xs mt-1.5 font-semibold">{errors.message.message}</p>}
+                    <label htmlFor="contact-message" className="block text-xs font-bold text-ink mb-1.5">Message *</label>
+                    <textarea id="contact-message" rows={4} {...register('message')} placeholder="Share your class, exam interest, and preferred mode (Offline Gajwel or Live Online Zoom)…" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f5f7ff]/60 focus:bg-white text-sm resize-y" />
+                    {errors.message && <p className="text-red-700 text-xs mt-1">{errors.message.message}</p>}
                   </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-2xl shadow-xl shadow-blue-600/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:translate-y-0"
-                  >
-                    {isSubmitting ? (
-                      <span className="animate-pulse">Submitting Inquiry...</span>
-                    ) : (
-                      <><Send className="w-4 h-4" /> Submit Inquiry</>
-                    )}
+                  {submitError && <p role="alert" aria-live="polite" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>}
+                  <button type="submit" disabled={isSubmitting} className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-bold text-sm px-7 py-3 rounded-full shadow-lg disabled:opacity-60">
+                    <Send aria-hidden="true" className="w-4 h-4" />
+                    {isSubmitting ? 'Sending…' : 'Send Enquiry'}
                   </button>
                 </form>
               )}
             </div>
 
-            {/* Google Maps Visual Embed Card */}
-            <div className="mt-8 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                <div>
-                  <span className="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold uppercase tracking-wider">
-                    Interactive Map
-                  </span>
-                  <h4 className="text-xl font-bold text-slate-900 mt-2 font-display">Visit Us in Gajwel</h4>
-                  <p className="text-slate-500 text-sm">Located centrally above the LIC Office beside Gajwel Bus Stand</p>
-                </div>
-                <a
-                  href="https://maps.app.goo.gl/Udj1B5VZeBn2jo5dA?g_st=aw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-md transition-colors"
-                >
-                  <Navigation className="w-4 h-4 text-amber-400" />
-                  Open in Google Maps App
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-              {/* Map embed iframe */}
-              <div className="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
-                <iframe
-                  title="Rachakonda Solutions Office Location"
-                  src="https://maps.google.com/maps?q=Prashantha+Complex+Gajwel+Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full"
-                />
-              </div>
+            <div className="rounded-3xl overflow-hidden border border-slate-200 bg-[#f5f7ff] h-72 sm:h-80 shadow-sm">
+              <iframe
+                title="Rachakonda Solutions Private Limited — Gajwel Campus location"
+                src={SITE_CONFIG.mapsEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
             </div>
-
           </div>
-
         </div>
       </div>
     </div>

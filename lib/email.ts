@@ -204,7 +204,7 @@ export async function sendCareerApplicationConfirmationEmail({
                       Rachakonda <span style="color: #f59e0b;">Solutions</span>
                     </div>
                     <div style="font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 2px; font-weight: 700; margin-top: 4px;">
-                      ESTD 2012 &bull; Pvt Ltd &bull; Recruitment Cell
+                      EST. 2012 &bull; Rachakonda Solutions Private Limited &bull; Recruitment Cell
                     </div>
                   </td>
                 </tr>
@@ -332,13 +332,13 @@ export async function sendCareerApplicationConfirmationEmail({
                 Recruitment Desk &bull; For faster response or document submissions, feel free to tap the WhatsApp button above or call our helpline.
               </p>
               <p style="margin: 0 0 6px 0; font-weight: 600; color: #334155;">
-                Rachakonda Solutions Pvt Ltd
+                Rachakonda Solutions Private Limited
               </p>
               <p style="margin: 0 0 8px 0;">
-                Prashantha Complex, 2nd & 3rd Floor, Above LIC Office, Beside Gajwel Bus Stand Main Road, Gajwel, Telangana 502278
+                Prashantha Complex, 2nd &amp; 3rd Floor, Above SBI Bank, Beside Gajwel Bus Stand, Gajwel - 502278, Telangana
               </p>
               <p style="margin: 0; color: #94a3b8;">
-                Helpline: +91 9640333313 &bull; Website: <a href="https://rachakondasolutions.com" style="color: #2563eb; text-decoration: none;">rachakondasolutions.com</a>
+                Helpline: +91 96403 33313 / 08454-315303 &bull; Website: <a href="https://rachakondasolutions.com" style="color: #2563eb; text-decoration: none;">rachakondasolutions.com</a>
               </p>
             </td>
           </tr>
@@ -542,8 +542,8 @@ export async function sendInterviewInvitationEmail({
                   <td style="padding: 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #475569;">Venue</td>
                   <td style="padding: 16px; border-bottom: 1px solid #e2e8f0; color: #0f172a; line-height: 1.5;">
                     <strong>Rachakonda Solutions Head Campus</strong><br>
-                    Prashantha Complex, 2nd &amp; 3rd Floor, Above LIC Office,<br>
-                    Beside Gajwel Bus Stand Main Road, Gajwel, Telangana 502278
+                    Prashantha Complex, 2nd &amp; 3rd Floor, Above SBI Bank,<br>
+                    Beside Gajwel Bus Stand, Gajwel - 502278, Telangana
                   </td>
                 </tr>
                 ${customNotes ? `
@@ -584,8 +584,8 @@ export async function sendInterviewInvitationEmail({
           <!-- Footer -->
           <tr>
             <td style="background-color: #f1f5f9; padding: 20px 30px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-              <p style="margin: 0 0 6px 0; font-weight: bold; color: #334155;">Rachakonda Solutions Pvt Ltd</p>
-              <p style="margin: 0;">Campus Helpline: +91 9640333313 &bull; <a href="https://maps.app.goo.gl/Udj1B5VZeBn2jo5dA?g_st=aw" style="color: #2563eb;">Open Campus in Google Maps</a></p>
+              <p style="margin: 0 0 6px 0; font-weight: bold; color: #334155;">Rachakonda Solutions Private Limited</p>
+              <p style="margin: 0;">Campus Helpline: +91 96403 33313 / 08454-315303 &bull; <a href="https://maps.app.goo.gl/Udj1B5VZeBn2jo5dA?g_st=aw" style="color: #2563eb;">Open Campus in Google Maps</a></p>
             </td>
           </tr>
 
@@ -666,7 +666,7 @@ export async function sendCandidateRejectionEmail({
               <p style="font-size: 13px; color: #0f172a; font-weight: bold; margin-top: 24px;">
                 Warm regards,<br>
                 Recruitment Cell<br>
-                Rachakonda Solutions Pvt Ltd
+                Rachakonda Solutions Private Limited
               </p>
             </td>
           </tr>
@@ -921,8 +921,8 @@ export async function sendCounselingInquiryEmail({
         </a>
       </div>
       <p style="font-size: 12px; color: #64748b; margin-top: 20px;">
-        Head Campus: Prashantha Complex, Beside Gajwel Bus Stand Main Road, Gajwel, Telangana 502278<br>
-        Direct Helpline: +91 9640333313
+        Head Campus: Prashantha Complex, 2nd &amp; 3rd Floor, Above SBI Bank, Beside Gajwel Bus Stand, Gajwel - 502278, Telangana<br>
+        Direct Helplines: +91 96403 33313 / 08454-315303
       </p>
     </div>
   </div>
@@ -979,7 +979,7 @@ export async function sendContactConfirmationEmail({
                 Rachakonda <span style="color: #f59e0b;">Solutions</span>
               </div>
               <div style="font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 2px; font-weight: 700; margin-top: 4px;">
-                ESTD 2012 &bull; Education, Admissions &amp; Career Guidance
+                EST. 2012 &bull; Education, Admissions &amp; Career Guidance
               </div>
             </td>
           </tr>
@@ -1016,9 +1016,9 @@ export async function sendContactConfirmationEmail({
           </tr>
           <tr>
             <td style="background-color: #f1f5f9; padding: 20px 30px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-              <p style="margin: 0 0 6px 0; font-weight: bold; color: #334155;">Rachakonda Solutions Pvt Ltd</p>
-              <p style="margin: 0 0 6px 0;">Prashantha Complex, 2nd &amp; 3rd Floor, Above LIC Office, Beside Gajwel Bus Stand Main Road, Gajwel, Telangana 502278</p>
-              <p style="margin: 0; color: #94a3b8;">Helpline: +91 9640333313 &bull; <a href="https://rachakondasolutions.com" style="color: #2563eb; text-decoration: none;">rachakondasolutions.com</a></p>
+              <p style="margin: 0 0 6px 0; font-weight: bold; color: #334155;">Rachakonda Solutions Private Limited</p>
+              <p style="margin: 0 0 6px 0;">Prashantha Complex, 2nd &amp; 3rd Floor, Above SBI Bank, Beside Gajwel Bus Stand, Gajwel - 502278, Telangana</p>
+              <p style="margin: 0; color: #94a3b8;">Helpline: +91 96403 33313 / 08454-315303 &bull; <a href="https://rachakondasolutions.com" style="color: #2563eb; text-decoration: none;">rachakondasolutions.com</a></p>
             </td>
           </tr>
         </table>

@@ -1,258 +1,118 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  Award, ArrowRight, Phone, CheckCircle, Filter,
-  ExternalLink, Star, GraduationCap, Globe, Users,
-  BookOpen, ChevronRight, AlertCircle, Lightbulb
-} from 'lucide-react';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } };
+import { ExternalLink, ArrowUpRight, Check, FileCheck2 } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 type StateFilter = 'All' | 'TS' | 'AP' | 'National';
-type CategoryFilter = 'All' | 'SC/ST' | 'OBC' | 'Minority' | 'Merit' | 'Girl Child' | 'Research';
-type QualFilter = 'All' | '10th' | 'Intermediate' | 'Degree' | 'PG';
 
-interface Scholarship {
-  name: string;
-  provider: string;
-  state: StateFilter;
-  category: CategoryFilter;
-  qualification: QualFilter;
-  eligibility: string;
-  amount: string;
-  applyLink: string;
-  group: string;
-}
-
-const scholarships: Scholarship[] = [
-  // Telangana
-  { name: 'TS ePASS Post-Matric Scholarship', provider: 'Telangana BC Welfare Dept.', state: 'TS', category: 'OBC', qualification: 'Intermediate', eligibility: 'BC students studying in TS; Income limit: TODO', amount: 'TODO: Varies by course & hostel', applyLink: 'https://telanganaepass.cgg.gov.in', group: 'Telangana Scholarships' },
-  { name: 'Jagananna Vidya Deevena', provider: 'AP Govt — BC Welfare', state: 'AP', category: 'OBC', qualification: 'Degree', eligibility: 'SC/ST/BC/EBC/Minority/Kapu (AP). Income TODO', amount: 'Full fee reimbursement (TODO: Exact amount)', applyLink: 'https://jaganannavidyadeevena.ap.gov.in', group: 'AP Scholarships' },
-  { name: 'TS Ambedkar Overseas Scholarship', provider: 'Telangana SC Welfare Dept.', state: 'TS', category: 'SC/ST', qualification: 'Degree', eligibility: 'SC students pursuing Masters abroad; Graduation required', amount: 'TODO: Tuition + Maintenance allowance', applyLink: '#', group: 'Telangana Scholarships' },
-  { name: 'TS SC/ST Pre-Matric Scholarship', provider: 'Telangana SW Dept.', state: 'TS', category: 'SC/ST', qualification: '10th', eligibility: 'SC/ST students in class 9-10. Family income below TODO', amount: 'TODO: Day scholar & hostel amounts differ', applyLink: '#', group: 'Telangana Scholarships' },
-  { name: 'YSR Vidya Deevena', provider: 'AP Govt — Education Dept.', state: 'AP', category: 'OBC', qualification: 'Intermediate', eligibility: 'SC/ST/BC/EBC/Minority/Kapu in AP; Income below TODO', amount: 'Full fee reimbursement for Intermediate (TODO)', applyLink: '#', group: 'AP Scholarships' },
-  { name: 'AP ePASS Scholarship', provider: 'AP BC Welfare Dept.', state: 'AP', category: 'OBC', qualification: 'Degree', eligibility: 'BC, EBC, Kapu students in AP. Income: below TODO', amount: 'Maintenance + Tuition (TODO: Exact amounts)', applyLink: '#', group: 'AP Scholarships' },
-  { name: 'NBCFW Scholarship (AP)', provider: 'National BC Finance Corp (AP)', state: 'AP', category: 'OBC', qualification: 'Degree', eligibility: 'OBC students. Income: below TODO', amount: 'TODO', applyLink: '#', group: 'AP Scholarships' },
-  // National
-  { name: 'National Scholarship Portal (NSP)', provider: 'Ministry of Education', state: 'National', category: 'Merit', qualification: 'Intermediate', eligibility: 'All categories. Merit-based selection. Income limit: TODO', amount: 'TODO: Varies by scheme (₹10K–₹1L+)', applyLink: 'https://scholarships.gov.in', group: 'National Scholarships' },
-  { name: 'Post-Matric Scholarship (SC)', provider: 'Ministry of Social Justice', state: 'National', category: 'SC/ST', qualification: 'Intermediate', eligibility: 'SC students in post-matric education. Income: below ₹2.5L', amount: 'TODO: Maintenance + Tuition fees', applyLink: 'https://scholarships.gov.in', group: 'National Scholarships' },
-  { name: 'Merit-cum-Means Scholarship', provider: 'Ministry of Minority Affairs', state: 'National', category: 'Minority', qualification: 'Degree', eligibility: 'Minority students. Income: below ₹2.5L. Merit required.', amount: 'TODO: ₹20K–₹30K/year approx.', applyLink: 'https://scholarships.gov.in', group: 'National Scholarships' },
-  { name: 'Maulana Azad National Fellowship', provider: 'UGC / Min. of Minority Affairs', state: 'National', category: 'Minority', qualification: 'PG', eligibility: '6 minority communities. For MPhil/PhD students only.', amount: 'TODO: JRF + SRF rates (₹31K-₹35K/month)', applyLink: 'https://manf.ucanwest.in', group: 'Minority Scholarships' },
-  { name: 'Pre-Matric Scholarship (Minority)', provider: 'Ministry of Minority Affairs', state: 'National', category: 'Minority', qualification: '10th', eligibility: 'Minority community students in class 1-10. Income: below ₹1L', amount: 'TODO: ₹1K–₹10K/year', applyLink: 'https://scholarships.gov.in', group: 'Minority Scholarships' },
-  { name: 'JRF — Junior Research Fellowship', provider: 'UGC / CSIR', state: 'National', category: 'Research', qualification: 'PG', eligibility: 'UGC-NET / CSIR-NET qualified candidates. All subjects.', amount: 'TODO: ₹31,000/month (JRF) + HRA', applyLink: 'https://ugcnet.nta.nic.in', group: 'Research Fellowships' },
-  { name: 'SRF — Senior Research Fellowship', provider: 'UGC / CSIR', state: 'National', category: 'Research', qualification: 'PG', eligibility: 'After 2 years as JRF + good progress report.', amount: 'TODO: ₹35,000/month (SRF) + HRA', applyLink: '#', group: 'Research Fellowships' },
-  { name: 'DST INSPIRE Scholarship', provider: 'Dept. of Science & Technology', state: 'National', category: 'Merit', qualification: 'Degree', eligibility: 'Top 1% in 12th or Top 10K JEE rankers. B.Sc/Integrated programs.', amount: 'TODO: ₹80,000/year', applyLink: 'https://online-inspire.gov.in', group: 'National Scholarships' },
+const scholarships = [
+  { name: 'TG ePASS Post-Matric Scholarship', provider: 'Telangana Welfare Depts.', state: 'TS' as const, qualification: 'Inter / Degree / PG', summary: 'Fee reimbursement and maintenance aid for eligible SC, ST, BC, EBC, Minority & PwD students studying in Telangana.', url: 'https://telanganaepass.cgg.gov.in' },
+  { name: 'Ambedkar Overseas Vidya Nidhi', provider: 'Telangana Welfare Depts.', state: 'TS' as const, qualification: 'Graduation (Masters abroad)', summary: 'Financial support for eligible Telangana students pursuing higher education overseas.', url: 'https://telanganaepass.cgg.gov.in' },
+  { name: 'AP Fee Reimbursement & Post-Matric', provider: 'AP Social / BC / Tribal Welfare', state: 'AP' as const, qualification: 'Inter / Degree / PG', summary: 'State tuition and maintenance support for eligible students in Andhra Pradesh. Verify latest norms on Jnanabhumi.', url: 'https://jnanabhumi.ap.gov.in' },
+  { name: 'National Scholarship Portal (NSP)', provider: 'Government of India', state: 'National' as const, qualification: 'School / Inter / Degree / PG', summary: 'Central portal for Pre-Matric, Post-Matric, Merit-cum-Means & sector scholarships across ministries.', url: 'https://scholarships.gov.in' },
+  { name: 'DST INSPIRE Scholarship (SHE)', provider: 'Dept. of Science & Tech.', state: 'National' as const, qualification: 'B.Sc / BS / Int. M.Sc', summary: 'Merit scholarship for top-performing Class 12 science students pursuing natural & basic sciences.', url: 'https://online-inspire.gov.in' },
+  { name: 'UGC / CSIR JRF Fellowship', provider: 'UGC / CSIR / NTA', state: 'National' as const, qualification: 'Postgraduate', summary: 'Monthly research fellowship for qualified doctoral candidates at recognized universities.', url: 'https://ugcnet.nta.ac.in' },
 ];
 
-const schemeGroups = ['Telangana Scholarships', 'AP Scholarships', 'National Scholarships', 'Minority Scholarships', 'Research Fellowships'];
-
-const groupColors: Record<string, { bg: string; text: string; badge: string; icon: React.ElementType }> = {
-  'Telangana Scholarships': { bg: 'bg-blue-50', text: 'text-blue-700', badge: 'bg-blue-100 text-blue-700', icon: Award },
-  'AP Scholarships': { bg: 'bg-teal-50', text: 'text-teal-700', badge: 'bg-teal-100 text-teal-700', icon: Award },
-  'National Scholarships': { bg: 'bg-purple-50', text: 'text-purple-700', badge: 'bg-purple-100 text-purple-700', icon: Globe },
-  'Minority Scholarships': { bg: 'bg-amber-50', text: 'text-amber-700', badge: 'bg-amber-100 text-amber-700', icon: Users },
-  'Research Fellowships': { bg: 'bg-slate-50', text: 'text-slate-700', badge: 'bg-slate-200 text-slate-700', icon: BookOpen },
-};
-
-const stateFilters: StateFilter[] = ['All', 'TS', 'AP', 'National'];
-const categoryFilters: CategoryFilter[] = ['All', 'SC/ST', 'OBC', 'Minority', 'Merit', 'Girl Child', 'Research'];
-const qualFilters: QualFilter[] = ['All', '10th', 'Intermediate', 'Degree', 'PG'];
+const documents = [
+  'Student Aadhaar Card & SSC Memo',
+  'Valid Caste & Income Certificates (latest)',
+  'Study / Bonafide Certificates (last 7 years)',
+  'College Allotment Order & Joining Report',
+  'Student Bank Passbook (active account)',
+  'Recent passport photos & DigiLocker copies',
+];
 
 export default function ScholarshipsPage() {
   const [stateFilter, setStateFilter] = useState<StateFilter>('All');
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('All');
-  const [qualFilter, setQualFilter] = useState<QualFilter>('All');
-  const [activeGroup, setActiveGroup] = useState<string>('All');
-
-  const filtered = scholarships.filter((s) => {
-    const matchState = stateFilter === 'All' || s.state === stateFilter;
-    const matchCat = categoryFilter === 'All' || s.category === categoryFilter;
-    const matchQual = qualFilter === 'All' || s.qualification === qualFilter;
-    const matchGroup = activeGroup === 'All' || s.group === activeGroup;
-    return matchState && matchCat && matchQual && matchGroup;
-  });
+  const filtered = stateFilter === 'All' ? scholarships : scholarships.filter((s) => s.state === stateFilter);
 
   return (
-    <main className="min-h-screen bg-white font-sans">
-      {/* ── Hero ── */}
-      <section className="bg-blue-600 text-white py-20 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="flex justify-center gap-3 mb-6">
-              <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">Telangana</span>
-              <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">Andhra Pradesh</span>
-              <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">National</span>
-            </motion.div>
-            <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-              Scholarships for TS & AP Students
-            </motion.h1>
-            <motion.p variants={fadeUp} className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mb-8">
-              Don't let money stop your education. Explore all scholarships — state, national, minority & research fellowships available for Telangana and AP students.
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-              <Link href="#scholarships" className="bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold px-6 py-3 rounded-xl transition-all">
-                Find Scholarships ↓
-              </Link>
-              <Link href="/contact" className="bg-white/20 hover:bg-white/30 text-white font-semibold px-6 py-3 rounded-xl border border-white/30 transition-all">
-                Free Counseling Call
-              </Link>
-            </motion.div>
-          </motion.div>
+    <div className="bg-white text-ink">
+      <PageHeader
+        sectionLabel="Financial Aid & Fee Reimbursement"
+        title="Scholarships for TS & AP Students"
+        description="Official scholarship portals for Telangana, Andhra Pradesh, and Central Government schemes. Verify current income limits and dates directly on each portal."
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Scholarships' }]}
+      />
+
+      <section className="sticky top-16 sm:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2">
+          {(['All', 'TS', 'AP', 'National'] as StateFilter[]).map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStateFilter(st)}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                stateFilter === st
+                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white'
+                  : 'bg-[#f5f7ff] text-slate-body border border-slate-200 hover:border-purple-300'
+              }`}
+            >
+              {st === 'All' ? 'All Schemes' : st}
+            </button>
+          ))}
+          <span className="ml-auto text-xs font-semibold text-slate-muted tabular-nums">{filtered.length} schemes</span>
         </div>
       </section>
 
-      {/* ── Filter Bar ── */}
-      <section className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm py-4 px-4">
-        <div className="max-w-6xl mx-auto space-y-3">
-          <div className="flex flex-wrap gap-2 items-center">
-            <Filter className="w-4 h-4 text-slate-400 shrink-0" />
-            <span className="text-xs text-slate-500 font-medium shrink-0">State:</span>
-            {stateFilters.map((s) => (
-              <button key={s} onClick={() => setStateFilter(s)} className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all ${stateFilter === s ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{s}</button>
-            ))}
-            <div className="w-px h-4 bg-slate-200 hidden sm:block" />
-            <span className="text-xs text-slate-500 font-medium">Category:</span>
-            {categoryFilters.map((c) => (
-              <button key={c} onClick={() => setCategoryFilter(c)} className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all ${categoryFilter === c ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{c}</button>
+      <section className="py-12 sm:py-16 bg-[#f5f7ff]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filtered.map((s) => (
+              <article key={s.name} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">{s.state}</span>
+                    <span className="text-[11px] font-medium text-slate-muted">{s.qualification}</span>
+                  </div>
+                  <h2 className="font-display text-xl font-extrabold text-ink leading-snug">{s.name}</h2>
+                  <p className="text-xs font-semibold text-slate-muted">{s.provider}</p>
+                  <p className="text-sm text-slate-body leading-relaxed">{s.summary}</p>
+                </div>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-5 pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-sm font-bold text-purple-700 hover:text-pink-600 transition-colors">
+                  Open official portal <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
+                </a>
+              </article>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs text-slate-500 font-medium shrink-0 ml-5">Qualification:</span>
-            {qualFilters.map((q) => (
-              <button key={q} onClick={() => setQualFilter(q)} className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all ${qualFilter === q ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{q}</button>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ── Scholarship Group Tabs ── */}
-      <section id="scholarships" className="py-12 px-4 bg-slate-50">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-8 justify-center">
-              {['All', ...schemeGroups].map((g) => (
-                <button
-                  key={g}
-                  onClick={() => setActiveGroup(g)}
-                  className={`text-xs font-semibold px-4 py-2 rounded-xl transition-all ${activeGroup === g ? 'bg-blue-600 text-white shadow-md' : 'bg-white border border-slate-200 text-slate-600 hover:border-blue-300'}`}
-                >
-                  {g}
-                </button>
-              ))}
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="text-sm text-slate-500 mb-6">
-              Showing <strong className="text-slate-800">{filtered.length}</strong> scholarship(s)
-              {/* TODO: amounts should be updated from official portals — always verify before applying */}
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 gap-5">
-              {filtered.map((s, i) => {
-                const groupStyle = groupColors[s.group] || groupColors['National Scholarships'];
-                const GIcon = groupStyle.icon;
-                return (
-                  <motion.div key={i} variants={fadeUp} className={`rounded-2xl border border-slate-200 ${groupStyle.bg} p-5 shadow-sm hover:shadow-md transition-all`}>
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className={`p-2 rounded-xl ${groupStyle.badge}`}>
-                          <GIcon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${groupStyle.badge}`}>{s.group}</span>
-                          <p className="text-xs text-slate-400 mt-0.5">{s.provider}</p>
-                        </div>
-                      </div>
-                      <span className={`text-xs font-bold px-2 py-1 rounded-full shrink-0 ${s.state === 'TS' ? 'bg-blue-100 text-blue-700' : s.state === 'AP' ? 'bg-teal-100 text-teal-700' : 'bg-purple-100 text-purple-700'}`}>
-                        {s.state}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-slate-800 text-lg mb-3 leading-tight">{s.name}</h3>
-                    <div className="space-y-2 mb-4">
-                      <div className="flex items-start gap-2">
-                        <CheckCircle className="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" />
-                        <span className="text-xs text-slate-600">{s.eligibility}</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Star className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" />
-                        <span className="text-xs text-slate-600 font-medium">Amount: {s.amount}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <GraduationCap className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                        <span className="text-xs text-slate-500">Qualification: {s.qualification}</span>
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      {s.applyLink !== '#' ? (
-                        <a href={s.applyLink} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-colors">
-                          Apply Now <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <span className="text-xs text-slate-400 italic">
-                          {/* TODO: Add official apply link */}
-                          Apply link coming soon
-                        </span>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-            {filtered.length === 0 && (
-              <div className="text-center py-20">
-                <Award className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500">No scholarships found with the selected filters.</p>
-                <button onClick={() => { setStateFilter('All'); setCategoryFilter('All'); setQualFilter('All'); setActiveGroup('All'); }} className="mt-3 text-blue-600 font-medium text-sm underline">
-                  Clear all filters
-                </button>
+          {/* Document Checklist */}
+          <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-5 space-y-2">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
+                <FileCheck2 aria-hidden="true" className="w-6 h-6" />
               </div>
-            )}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Important Note ── */}
-      <section className="py-10 px-4 bg-amber-50 border-y border-amber-200">
-        <div className="max-w-3xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="flex items-start gap-4">
-            <AlertCircle className="w-8 h-8 text-amber-600 shrink-0 mt-1" />
-            <div>
-              <h3 className="font-bold text-amber-800 text-lg mb-2">Important Disclaimer</h3>
-              <p className="text-amber-700 text-sm leading-relaxed">
-                Scholarship amounts, income limits, and application dates are subject to annual revisions by the respective government departments.
-                Always verify the latest information from the official portals — <strong>scholarships.gov.in, telanganaepass.cgg.gov.in</strong>, and your state welfare department websites — before applying.
-                {/* TODO: Keep scholarship data updated yearly from official announcements */}
-              </p>
+              <h3 className="font-display text-2xl font-extrabold text-ink">Keep These Documents Ready</h3>
+              <p className="text-sm text-slate-body">Prepare digital scans early so counselling and fee reimbursement applications go smoothly.</p>
             </div>
-          </motion.div>
-        </div>
-      </section>
+            <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink font-medium">
+              {documents.map((doc) => (
+                <li key={doc} className="flex items-start gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-xl p-3">
+                  <Check aria-hidden="true" className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{doc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      {/* ── CTA ── */}
-      <section className="py-20 px-4 bg-gradient-to-br from-blue-600 to-teal-600 text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.div variants={fadeUp} className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6">
-              <Phone className="w-8 h-8 text-white" />
-            </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-4">Need Help Applying for a Scholarship?</motion.h2>
-            <motion.p variants={fadeUp} className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-              Our team helps TS/AP students find and apply for the right scholarships — ePASS, NSP, and many more. Free guidance.
-            </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/contact" className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold px-8 py-4 rounded-xl text-lg transition-all shadow-lg">
-                Book a Free Counseling Call <ArrowRight className="w-5 h-5" />
-              </Link>
-            </motion.div>
-          </motion.div>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#071436] via-[#122668] to-[#2e1065] text-white p-7 sm:p-9 shadow-xl">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold">Need Help Checking Eligibility?</h3>
+              <p className="text-sm text-blue-100 mt-1">Our free admission counselling covers scholarship &amp; fee reimbursement checks.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="border border-white/35 hover:bg-white/15 text-white font-semibold text-sm px-5 py-2.5 rounded-full">Ask a Counsellor</Link>
+              <a href={SITE_CONFIG.applyUrl} className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white font-bold text-sm px-5 py-2.5 rounded-full">
+                Take Admission Now <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,286 +1,268 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ZoomIn, Camera, Sparkles, MapPin } from 'lucide-react';
+import { X, Expand, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+
+type Category = 'All' | 'Classrooms' | 'Events' | 'Celebrations';
 
 interface GalleryItem {
-  id: number;
+  id: string;
   src: string;
-  fallback: string;
   title: string;
-  category: string;
-  location: string;
+  caption: string;
+  category: Exclude<Category, 'All'>;
+  objectPos?: string;
 }
 
-const galleryItems: GalleryItem[] = [
+const campusPhotos: GalleryItem[] = [
   {
-    id: 1,
-    src: '/gallery/item-1.webp',
-    fallback: '/gallery/photo-1.jpg',
-    title: 'Batch Celebration & Faculty Honor',
-    category: 'Campus Event',
-    location: 'Gajwel Campus',
-  },
-  {
-    id: 6,
+    id: 'classroom-1',
     src: '/gallery/item-6.webp',
-    fallback: '/gallery/photo-6.jpg',
-    title: 'Interactive Smart Classroom Training',
-    category: 'Classroom',
-    location: 'Training Hall 1',
+    title: 'Interactive Classroom Coaching',
+    caption: 'Focused bilingual problem-solving and exam guidance sessions inside our Gajwel centre.',
+    category: 'Classrooms',
   },
   {
-    id: 11,
-    src: '/gallery/item-11.webp',
-    fallback: '/gallery/photo-11.jpg',
-    title: 'National Day Celebration & Tribute',
-    category: 'Cultural Event',
-    location: 'Campus Terrace',
-  },
-  {
-    id: 7,
-    src: '/gallery/item-7.webp',
-    fallback: '/gallery/photo-7.jpg',
-    title: 'Career Mentorship & Guidance Session',
-    category: 'Counseling',
-    location: 'Lecture Hall',
-  },
-  {
-    id: 3,
-    src: '/gallery/item-3.webp',
-    fallback: '/gallery/photo-3.jpg',
-    title: 'Students & Mentors Group Felicitations',
-    category: 'Achievement',
-    location: 'Seminar Hall',
-  },
-  {
-    id: 2,
-    src: '/gallery/item-2.webp',
-    fallback: '/gallery/photo-2.jpg',
-    title: "Teachers' Day Celebration Cake",
-    category: 'Celebration',
-    location: 'Main Center',
-  },
-  {
-    id: 9,
-    src: '/gallery/item-9.webp',
-    fallback: '/gallery/photo-9.jpg',
-    title: 'Focused Competitive Exam Coaching',
-    category: 'Exam Prep',
-    location: 'Smart Lab',
-  },
-  {
-    id: 4,
+    id: 'batch-1',
     src: '/gallery/item-4.webp',
-    fallback: '/gallery/photo-4.jpg',
-    title: 'Dedicated Student Batch Assembly',
-    category: 'Batch 2025-26',
-    location: 'Auditorium',
+    title: 'Student Batch & Faculty',
+    caption: 'Teachers’ Day gathering with our students, mentors, and Founder Prashanth.',
+    category: 'Celebrations',
+    objectPos: 'object-[center_20%]',
   },
   {
-    id: 10,
+    id: 'flag-1',
     src: '/gallery/item-10.webp',
-    fallback: '/gallery/photo-10.jpg',
-    title: 'Interactive Whiteboard Problem Solving',
-    category: 'Workshop',
-    location: 'Training Room',
+    title: 'National Day Flag Hoisting',
+    caption: 'Students and faculty coming together on our campus terrace for the ceremony.',
+    category: 'Events',
   },
   {
-    id: 5,
+    id: 'gathering-1',
+    src: '/gallery/item-11.webp',
+    title: 'Campus Celebration & Tribute',
+    caption: 'Celebrating national occasions and community values together with students.',
+    category: 'Events',
+  },
+  {
+    id: 'batch-2',
+    src: '/gallery/item-1.webp',
+    title: 'Full Batch Group Portrait',
+    caption: 'Our uniformed batch standing together with faculty after mentoring sessions.',
+    category: 'Celebrations',
+    objectPos: 'object-[center_25%]',
+  },
+  {
+    id: 'cake',
+    src: '/gallery/item-2.webp',
+    title: 'Teachers’ Day Celebration',
+    caption: 'Warm moments appreciating our faculty mentors during the batch celebration.',
+    category: 'Celebrations',
+  },
+  {
+    id: 'classroom-2',
+    src: '/gallery/item-7.webp',
+    title: 'Small-Batch Mentorship',
+    caption: 'Hands-on doubt clearing and counselling discussions with students.',
+    category: 'Classrooms',
+  },
+  {
+    id: 'batch-3',
     src: '/gallery/item-5.webp',
-    fallback: '/gallery/photo-5.jpg',
-    title: 'Faculty Guidance & Student Empowerment',
-    category: 'Mentorship',
-    location: 'Conference Room',
-  },
-  {
-    id: 8,
-    src: '/gallery/item-8.webp',
-    fallback: '/gallery/photo-8.jpg',
-    title: 'Individual Academic Counseling',
-    category: 'Guidance',
-    location: 'Counseling Cell',
+    title: 'Mentors & Achievers',
+    caption: 'Team spirit and daily encouragement driving consistent exam preparation.',
+    category: 'Celebrations',
+    objectPos: 'object-[center_22%]',
   },
 ];
 
+const categories: Category[] = ['All', 'Classrooms', 'Events', 'Celebrations'];
+
 export default function ContinuousGallery() {
-  const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState<Category>('All');
+  const [expanded, setExpanded] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  // Split into two rows for dynamic visual effect
-  const row1 = galleryItems.slice(0, 6);
-  const row2 = galleryItems.slice(6);
+  const filtered =
+    activeCategory === 'All'
+      ? campusPhotos
+      : campusPhotos.filter((p) => p.category === activeCategory);
 
-  // Duplicate arrays for seamless infinite continuous looping
-  const infiniteRow1 = [...row1, ...row1, ...row1];
-  const infiniteRow2 = [...row2, ...row2, ...row2];
+  const visiblePhotos = expanded || activeCategory !== 'All' ? filtered : filtered.slice(0, 4);
+
+  const handleNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % filtered.length));
+  }, [filtered.length]);
+
+  const handlePrev = useCallback(() => {
+    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + filtered.length) % filtered.length));
+  }, [filtered.length]);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') handlePrev();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedIndex, handleNext, handlePrev]);
+
+  const selected = selectedIndex !== null ? filtered[selectedIndex] : null;
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden border-t border-slate-100">
-      {/* Decorative Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="gallery" className="py-14 sm:py-18 bg-[#f5f7ff]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header matching reference style */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-7 h-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                Campus Life Gallery
+              </h2>
+            </div>
+            <p className="text-sm text-slate-muted">Learn. Grow. Achieve.</p>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center relative z-10">
-        <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200/60 rounded-full px-4 py-1.5 mb-4 shadow-xs">
-          <Camera className="w-4 h-4 text-blue-600" />
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700">Campus &amp; Student Life</span>
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setSelectedIndex(null);
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  activeCategory === cat
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm'
+                    : 'bg-white border border-slate-200 text-slate-body hover:border-indigo-300'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+
+            {activeCategory === 'All' && (
+              <button
+                type="button"
+                onClick={() => setExpanded(!expanded)}
+                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white border border-slate-300 hover:bg-slate-50 text-ink text-xs font-bold transition-colors ml-1"
+              >
+                {expanded ? 'Show Less' : 'View More Photos'}
+                <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
-        <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight font-display mb-4">
-          Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">Rachakonda Solutions</span>
-        </h2>
-        <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg font-medium">
-          Real students, real classrooms, and genuine mentorship across Telangana and Andhra Pradesh. Hover to pause and click any photo to inspect.
-        </p>
-      </div>
 
-      {/* Track 1 — Moving Left */}
-      <div className="overflow-hidden mb-6 relative">
-        {/* Soft edge fade masks */}
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
-
-        <div className="marquee-track flex gap-5 py-2">
-          {infiniteRow1.map((item, index) => (
-            <div
-              key={`row1-${item.id}-${index}`}
-              onClick={() => setSelectedImage(item)}
-              className="group relative w-60 sm:w-88 h-44 sm:h-60 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shrink-0 border border-slate-200/80 bg-slate-900 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+        {/* Modern 4-column Gallery Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {visiblePhotos.map((photo, idx) => (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              aria-label={`View photo: ${photo.title}`}
+              className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-white p-1 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1 text-left"
             >
-              <Image
-                src={item.src}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 288px, 352px"
-                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
-                unoptimized
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-              
-              {/* Category Badge */}
-              <div className="absolute top-3 left-3 z-10">
-                <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-slate-900 text-[11px] font-bold rounded-lg uppercase tracking-wider shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-500" />
-                  {item.category}
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-ink">
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className={`object-cover ${photo.objectPos ?? 'object-center'} transition-transform duration-500 group-hover:scale-105`}
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#091233]/85 via-transparent to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                <span className="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-ink shadow-xs">
+                  {photo.category}
                 </span>
-              </div>
-
-              {/* Zoom hint icon */}
-              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white">
-                  <ZoomIn className="w-4 h-4" />
-                </div>
-              </div>
-
-              {/* Title & Info */}
-              <div className="absolute bottom-3 left-3 right-3 z-10 text-white">
-                <h4 className="font-bold text-sm sm:text-base leading-snug drop-shadow-sm mb-1 line-clamp-1">
-                  {item.title}
-                </h4>
-                <p className="text-slate-300 text-xs flex items-center gap-1 font-medium">
-                  <MapPin className="w-3 h-3 text-amber-400" /> {item.location}
+                <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-xs">
+                  <Expand aria-hidden="true" className="w-3.5 h-3.5" />
+                </span>
+                <p className="absolute bottom-2.5 left-3 right-3 text-xs font-bold text-white leading-snug line-clamp-1">
+                  {photo.title}
                 </p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
-      {/* Track 2 — Moving Right */}
-      <div className="overflow-hidden relative">
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
-
-        <div className="marquee-track-reverse flex gap-5 py-2">
-          {infiniteRow2.map((item, index) => (
-            <div
-              key={`row2-${item.id}-${index}`}
-              onClick={() => setSelectedImage(item)}
-              className="group relative w-60 sm:w-88 h-44 sm:h-60 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shrink-0 border border-slate-200/80 bg-slate-900 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-            >
-              <Image
-                src={item.src}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 288px, 352px"
-                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
-                unoptimized
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-              
-              <div className="absolute top-3 left-3 z-10">
-                <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-slate-900 text-[11px] font-bold rounded-lg uppercase tracking-wider shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-teal-600" />
-                  {item.category}
-                </span>
-              </div>
-
-              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white">
-                  <ZoomIn className="w-4 h-4" />
-                </div>
-              </div>
-
-              <div className="absolute bottom-3 left-3 right-3 z-10 text-white">
-                <h4 className="font-bold text-sm sm:text-base leading-snug drop-shadow-sm mb-1 line-clamp-1">
-                  {item.title}
-                </h4>
-                <p className="text-slate-300 text-xs flex items-center gap-1 font-medium">
-                  <MapPin className="w-3 h-3 text-teal-400" /> {item.location}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Lightbox Modal */}
+      {/* Lightbox with Prev / Next */}
       <AnimatePresence>
-        {selectedImage && (
+        {selected && selectedIndex !== null && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            onClick={() => setSelectedIndex(null)}
+            className="fixed inset-0 z-50 bg-[#071124]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 overscroll-contain"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              key={selected.id}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+              className="relative max-w-4xl w-full bg-[#09142B] rounded-3xl overflow-hidden border border-white/15 shadow-2xl"
             >
               <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-colors shadow-lg"
+                type="button"
+                onClick={() => setSelectedIndex(null)}
+                aria-label="Close photo preview"
+                className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative w-full aspect-video sm:aspect-16/10 bg-black">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous photo"
+                className="absolute left-3 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/85 text-white flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next photo"
+                className="absolute right-3 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/85 text-white flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <div className="relative w-full aspect-[16/10] bg-black">
                 <Image
-                  src={selectedImage.fallback}
-                  alt={selectedImage.title}
+                  src={selected.src}
+                  alt={selected.title}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
                   className="object-contain"
                   unoptimized
                 />
               </div>
 
-              <div className="p-6 bg-slate-900 border-t border-white/10 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="p-5 sm:p-6 border-t border-white/10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div className="inline-block px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold uppercase tracking-wider mb-1.5">
-                    {selectedImage.category}
-                  </div>
-                  <h3 className="text-xl font-bold font-display">{selectedImage.title}</h3>
-                  <p className="text-slate-400 text-sm flex items-center gap-1 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-amber-400" /> {selectedImage.location}
-                  </p>
+                  <span className="text-[11px] font-bold text-amber-300">{selected.category}</span>
+                  <h3 className="font-display text-xl font-bold">{selected.title}</h3>
+                  <p className="text-sm text-blue-100 mt-1">{selected.caption}</p>
                 </div>
-                <div className="text-xs text-slate-400 bg-white/5 px-4 py-2 rounded-xl border border-white/5">
-                  Rachakonda Solutions Education Center
-                </div>
+                <span className="text-xs font-semibold text-blue-200 tabular-nums shrink-0">
+                  {selectedIndex + 1} / {filtered.length}
+                </span>
               </div>
             </motion.div>
           </motion.div>

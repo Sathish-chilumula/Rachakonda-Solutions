@@ -1,0 +1,166 @@
+export const SITE_CONFIG = {
+  legalName: 'Rachakonda Solutions Private Limited',
+  shortName: 'Rachakonda Solutions',
+  established: '2012',
+  tagline: 'All Questions, One Place, One Solution',
+  siteUrl: 'https://rachakondasolutions.com',
+  applyUrl: 'https://apply.rachakondasolutions.com/apply',
+  whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb9VaKcAInPddeRT6515',
+  instagramUrl: 'https://www.instagram.com/rachakonda_solutions/',
+  instagramHandle: '@rachakonda_solutions',
+  whatsappDirectUrl: 'https://wa.me/919640333313',
+  mapsUrl: 'https://maps.app.goo.gl/Udj1B5VZeBn2jo5dA?g_st=aw',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=Prashantha+Complex+Gajwel+Telangana+502278&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  email: 'contact@rachakondasolutions.com',
+  hrEmail: 'hr@rachakondasolutions.com',
+  phones: [
+    { display: '+91 96403 33313', href: 'tel:+919640333313', label: 'Primary Helpline' },
+    { display: '08454-315303', href: 'tel:08454315303', label: 'Campus Office' },
+  ],
+  campus: {
+    line1: 'Prashantha Complex, 2nd & 3rd Floor',
+    line2: 'Above SBI Bank, Beside Gajwel Bus Stand',
+    line3: 'Gajwel - 502278, Telangana',
+    full: 'Prashantha Complex, 2nd & 3rd Floor, Above SBI Bank, Beside Gajwel Bus Stand, Gajwel - 502278, Telangana',
+  },
+  coaching: {
+    duration: '45-day intensive coaching',
+    shortDuration: '45 Days',
+    feeDisplay: '₹2,500',
+    feeNote: 'One-time registration fee (no separate tuition fee)',
+    modes: ['Offline Gajwel Campus', 'Live Online Zoom'],
+    modesSummary: 'Offline Gajwel Campus & Live Online Zoom',
+    mediums: ['English Medium', 'Telugu Medium'],
+    mediumsSummary: 'English & Telugu Medium',
+    schedule: [
+      {
+        label: 'Morning Study',
+        time: '8:00 – 9:00 AM',
+        detail: 'Supervised revision, formula drills, and previous-year question practice.',
+        hours: 1,
+        tone: 'forest' as const,
+      },
+      {
+        label: 'Classes',
+        time: '9:00 AM – 5:00 PM',
+        detail: 'Full-day concept lectures, problem solving, and daily topic tests in English & Telugu.',
+        hours: 8,
+        tone: 'ink' as const,
+      },
+      {
+        label: 'Evening Study',
+        time: '5:00 – 8:30 PM',
+        detail: 'Guided doubt clearing, mock paper review, and daily progress check-ins.',
+        hours: 3.5,
+        tone: 'saffron' as const,
+      },
+    ],
+    bonuses: [
+      {
+        title: 'Guided college exposure visits',
+        description:
+          'Step onto real campuses with our mentors before choosing a seat — inspect labs, hostels, and faculty firsthand.',
+      },
+      {
+        title: 'Free admission counselling',
+        description:
+          'End-to-end rank analysis, web-options ordering, scholarship eligibility checks, and college selection after results.',
+      },
+    ],
+  },
+  courses: [
+    {
+      id: 'eapcet',
+      name: 'EAPCET',
+      fullName: 'TG & AP Engineering, Agriculture & Pharmacy Common Entrance Test',
+      audience: 'Intermediate MPC / BiPC students',
+      outcome: 'B.Tech, B.Pharmacy, Pharm.D, B.Sc Agriculture & Allied Sciences seats',
+      subjects: 'Mathematics / Biology, Physics, Chemistry',
+      highlights: [
+        'Full 45-day syllabus revision with chapter-wise weightage',
+        'Daily timed mock tests modeled on the CBT exam pattern',
+        'Post-exam rank guidance, web options & college exposure visits',
+      ],
+      curriculum: [
+        'Diagnostic test & personalized 45-day study plan',
+        'Core concept sprint in Maths / Biology, Physics & Chemistry',
+        'Previous-year EAPCET question paper drills & shortcut methods',
+        'Full-length CBT mock exams with error analysis',
+        'Free admission counselling & TS/AP web-options mentoring',
+      ],
+      mediums: 'English & Telugu Medium',
+      mode: 'Offline Gajwel Campus & Live Online Zoom',
+    },
+    {
+      id: 'neet',
+      name: 'NEET',
+      fullName: 'National Eligibility cum Entrance Test (UG)',
+      audience: 'Intermediate BiPC students & repeaters',
+      outcome: 'MBBS, BDS, BAMS, BHMS, BUMS & Allied Healthcare admissions',
+      subjects: 'Biology (Botany & Zoology), Physics, Chemistry',
+      highlights: [
+        'NCERT line-by-line mastery paired with daily OMR practice',
+        'Dedicated evening doubt clearing for Physics numericals',
+        'Free counselling for state quota, All India quota & medical campus visits',
+      ],
+      curriculum: [
+        'High-weightage NCERT Biology, Chemistry & Physics roadmap',
+        'Daily statement-based & assertion-reason question drills',
+        'Timed 3-hour OMR mock tests and accuracy coaching',
+        'Evening revision & faculty-led doubt clinics',
+        'Post-result MBBS/BDS/AYUSH admission & fee counselling',
+      ],
+      mediums: 'English & Telugu Medium',
+      mode: 'Offline Gajwel Campus & Live Online Zoom',
+    },
+    {
+      id: 'polycet',
+      name: 'POLYCET',
+      fullName: 'Polytechnic Common Entrance Test (TG & AP)',
+      audience: '10th Class (SSC) students',
+      outcome: '3-year Engineering & Non-Engineering Polytechnic Diploma seats',
+      subjects: 'Mathematics, Physics, Chemistry (plus Biology where applicable)',
+      highlights: [
+        'Strong Class 10 foundation turned into exam-ready speed',
+        'Simple bilingual explanations ideal for Telugu & English medium students',
+        'Guided polytechnic branch choice & free campus counselling',
+      ],
+      curriculum: [
+        'SSC core Mathematics, Physics & Chemistry fast-track revision',
+        'Objective-question speed techniques & time management',
+        'Model paper practice & weekly rank assessments',
+        'Branch comparison (CSE, ECE, EEE, Mechanical, Civil)',
+        'Free admission counselling & diploma-to-B.Tech roadmap',
+      ],
+      mediums: 'English & Telugu Medium',
+      mode: 'Offline Gajwel Campus & Live Online Zoom',
+    },
+    {
+      id: 'tsrjc',
+      name: 'TSRJC',
+      fullName: 'Telangana State Residential Junior Colleges Entrance Test',
+      audience: '10th Class (SSC) students seeking free residential Intermediate',
+      outcome: 'MPC, BiPC & MEC seats in top Telangana Residential Junior Colleges',
+      subjects: 'English, Mathematics / Biological Science, Physical Science, Social Studies',
+      highlights: [
+        'Focused preparation for residential junior college entrance pattern',
+        'Structured full-day campus study habit from 8:00 AM to 8:30 PM',
+        'Free guidance on group selection & scholarship-supported colleges',
+      ],
+      curriculum: [
+        'Subject-wise revision aligned to SSC & TSRJC syllabus',
+        'Reading comprehension, grammar & objective English drills',
+        'Science, Mathematics & Social Studies rapid-fire tests',
+        'OMR sheet accuracy training & full mock papers',
+        'Free admission counselling & college exposure visit support',
+      ],
+      mediums: 'English & Telugu Medium',
+      mode: 'Offline Gajwel Campus & Live Online Zoom',
+    },
+  ],
+} as const;
+
+export function getYearsSinceFounded(): number {
+  return Math.max(14, new Date().getFullYear() - Number(SITE_CONFIG.established));
+}

@@ -1,67 +1,47 @@
-const CACHE_NAME = 'rs-app-cache-v1';
-const urlsToCache = [
+const CACHE_NAME = 'rachakonda-public-v2';
+const PRECACHE_URLS = [
   '/',
-  '/crm',
-  '/crm/leads',
-  '/finance',
-  '/education'
+  '/education',
+  '/colleges',
+  '/exams',
+  '/contact',
+  '/manifest.json',
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
   );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/crm')) return;
+
+  // Network-first so live updates always appear promptly; fall back to cache offline
   event.respondWith(
-    caches.match(event.request)
+    fetch(request)
       .then((response) => {
-        if (response) {
-          return response;
+        if (response.ok && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         }
-        return fetch(event.request);
+        return response;
       })
-  );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SHOW_NOTIFICATION') {
-    const title = event.data.title || 'New Notification';
-    const options = {
-      body: event.data.body || 'You have a new update.',
-      icon: '/icon.svg',
-      badge: '/icon.svg',
-      data: event.data.url || '/crm'
-    };
-
-    event.waitUntil(
-      self.registration.showNotification(title, options)
-    );
-  }
-});
-
-self.addEventListener('push', (event) => {
-  const data = event.data ? event.data.json() : {};
-  const title = data.title || 'New Notification';
-  const options = {
-    body: data.body || 'You have a new update.',
-    icon: '/icon.svg',
-    badge: '/icon.svg',
-    data: data.url || '/crm'
-  };
-
-  event.waitUntil(
-    self.registration.showNotification(title, options)
-  );
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  event.waitUntil(
-    clients.openWindow(event.notification.data)
+      .catch(() => caches.match(request))
   );
 });

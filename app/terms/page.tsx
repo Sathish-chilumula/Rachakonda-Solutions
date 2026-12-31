@@ -1,79 +1,67 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHeader from '@/components/PageHeader';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: `Terms governing the use of ${SITE_CONFIG.legalName} website, coaching programs, and counselling services.`,
+};
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-100"
-        >
-          <h1 className="text-4xl font-bold text-slate-900 mb-6 font-display">Terms of Service</h1>
-          <p className="text-slate-500 mb-10 text-sm">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+    <div className="bg-paper text-ink">
+      <PageHeader
+        sectionLabel="Legal"
+        title="Terms of Service"
+        description={`Effective date: January 2026 · ${SITE_CONFIG.legalName} (EST. ${SITE_CONFIG.established})`}
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Terms of Service' }]}
+      />
 
-          <div className="prose prose-slate max-w-none space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">1. Acceptance of Terms</h2>
-              <p className="text-slate-600 leading-relaxed">
-                By accessing and using the services provided by Rachakonda Solutions (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you agree to comply with and be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
-              </p>
-            </section>
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-8 text-sm sm:text-base text-slate-body leading-relaxed">
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl font-semibold text-ink">1. Acceptance of terms</h2>
+          <p>
+            By accessing this website or registering for programs offered by {SITE_CONFIG.legalName} (“we,” “us,” or “our”), you agree to comply with these Terms of Service.
+          </p>
+        </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">2. Description of Services</h2>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                Rachakonda Solutions provides educational consultancy, training programs, and financial advisory services. We reserve the right to modify, suspend, or discontinue any part of our services at any time without prior notice.
-              </p>
-            </section>
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl font-semibold text-ink">2. Coaching &amp; counselling services</h2>
+          <p>
+            We provide 45-day entrance exam coaching for EAPCET, NEET, POLYCET, and TSRJC (Offline Gajwel Campus and Live Online Zoom, English and Telugu medium), along with guided college exposure visits and free admission counselling.
+          </p>
+          <p>
+            Current batches carry a {SITE_CONFIG.coaching.feeDisplay} one-time registration fee with no separate tuition fee. Final admission into any college or university depends on official entrance rank, eligibility criteria, and seat allotment by the respective examining or counselling authority.
+          </p>
+        </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">3. User Responsibilities</h2>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                When using our services, you agree to:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-slate-600">
-                <li>Provide accurate, current, and complete information during registration or application processes.</li>
-                <li>Maintain the security of your account credentials.</li>
-                <li>Promptly update any information to keep it accurate and complete.</li>
-                <li>Use our services only for lawful purposes and in accordance with these Terms.</li>
-                <li>Not engage in any activity that interferes with or disrupts our services.</li>
-              </ul>
-            </section>
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl font-semibold text-ink">3. Informational accuracy</h2>
+          <p>
+            Exam dates, scholarship limits, college fees, and government notifications listed in our guidance guides are compiled for convenience and may change. Always verify final schedules and rules on the official government or university portal before applying.
+          </p>
+        </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">4. Intellectual Property</h2>
-              <p className="text-slate-600 leading-relaxed">
-                All content, materials, and intellectual property provided through our services, including but not limited to course materials, logos, designs, text, graphics, and software, are the property of Rachakonda Solutions or its licensors and are protected by copyright and other intellectual property laws. You may not reproduce, distribute, modify, or create derivative works without our explicit written consent.
-              </p>
-            </section>
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl font-semibold text-ink">4. Student conduct &amp; materials</h2>
+          <p>
+            Students must provide accurate registration details and maintain respectful conduct during offline classes, live Zoom sessions, and college exposure visits. Study materials and site content remain the intellectual property of {SITE_CONFIG.legalName}.
+          </p>
+        </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">5. Financial Services Disclaimer</h2>
-              <p className="text-slate-600 leading-relaxed">
-                Our financial advisory and loan facilitation services are provided for informational purposes. We act as an intermediary between clients and financial institutions. Final approval, interest rates, and terms of any financial product are determined solely by the respective financial institution. We do not guarantee the approval of any loan application.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">6. Limitation of Liability</h2>
-              <p className="text-slate-600 leading-relaxed">
-                To the maximum extent permitted by law, Rachakonda Solutions shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of our services.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 font-display">7. Contact Information</h2>
-              <p className="text-slate-600 leading-relaxed">
-                If you have any questions or concerns regarding these Terms of Service, please <Link href="/contact" className="text-blue-600 hover:underline">contact us</Link>.
-              </p>
-            </section>
-          </div>
-        </motion.div>
-      </div>
+        <section className="space-y-3 pt-4 border-t border-rule">
+          <h2 className="font-display text-2xl font-semibold text-ink">5. Contact us</h2>
+          <p>
+            {SITE_CONFIG.legalName}<br />
+            {SITE_CONFIG.campus.full}<br />
+            Helplines: <span className="tabular-nums">{SITE_CONFIG.phones[0].display} / {SITE_CONFIG.phones[1].display}</span><br />
+            <Link href="/contact" className="text-forest font-semibold hover:underline">
+              Visit contact page
+            </Link>
+          </p>
+        </section>
+      </article>
     </div>
   );
 }
