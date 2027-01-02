@@ -61,7 +61,7 @@ const heroSlides: HeroSlide[] = [
     headlineHighlight: 'Dream College!',
     highlightClass: 'from-amber-300 via-yellow-200 to-orange-300',
     subtext:
-      '45-day coaching for EAPCET, NEET, POLYCET & TSRJC — English & Telugu Medium, Offline Gajwel & Live Online Zoom — with free college visits & counselling.',
+      'Coaching for EAPCET, NEET, POLYCET, TSRJC (45 Days) & KGBV, MJP (30 Days) — English & Telugu Medium, Offline Gajwel & Live Online Zoom.',
     primaryLabel: 'Take Admission Now',
     primaryHref: SITE_CONFIG.applyUrl,
     primaryExternal: true,
@@ -105,13 +105,14 @@ const heroSlides: HeroSlide[] = [
 ];
 
 const scrollBannerItems = [
-  { text: 'Free Admission Entrance Test — Register With Mobile Only', badge: 'FREE' },
+  { text: 'Free Entrance Test — EAPCET & NEET Only (Mobile Login)', badge: 'FREE' },
   { text: 'Admissions Open Now', badge: 'LIVE' },
-  { text: 'EAPCET · Engineering, Pharmacy & Agri', badge: null },
-  { text: 'NEET · MBBS, BDS & AYUSH', badge: null },
-  { text: 'POLYCET · 3-Year Polytechnic Diploma', badge: null },
-  { text: 'TSRJC · Residential Junior Colleges', badge: null },
-  { text: '45-Day Intensive Coaching · English & Telugu Medium', badge: null },
+  { text: 'EAPCET · Engineering, Pharmacy & Agri (45 Days)', badge: null },
+  { text: 'NEET · MBBS, BDS & AYUSH (45 Days)', badge: null },
+  { text: 'POLYCET · 3-Year Polytechnic Diploma (45 Days)', badge: null },
+  { text: 'TSRJC · Residential Junior Colleges (45 Days)', badge: null },
+  { text: 'KGBV · Residential Girls Schools & Inter (30 Days · 9–5 PM)', badge: 'NEW' },
+  { text: 'MJP · BC Welfare Residential Coaching (30 Days · 9–5 PM)', badge: 'NEW' },
   { text: 'Offline Gajwel Campus & Live Online Zoom', badge: null },
   { text: 'Free Guided College Exposure Visits', badge: 'FREE' },
   { text: 'Free Post-Exam Admission Counselling', badge: 'FREE' },
@@ -122,6 +123,7 @@ const programCards = [
     id: 'eapcet',
     name: 'EAPCET',
     subtitle: 'Engineering / Pharmacy / Agri',
+    durationLabel: '45-Day Batch',
     image: '/images/card-eapcet.jpg',
     icon: Cpu,
     accentPill: 'bg-amber-300 text-slate-950',
@@ -131,6 +133,7 @@ const programCards = [
     id: 'neet',
     name: 'NEET',
     subtitle: 'MBBS / BDS / AYUSH',
+    durationLabel: '45-Day Batch',
     image: '/images/card-neet.jpg',
     icon: Stethoscope,
     accentPill: 'bg-amber-300 text-slate-950',
@@ -140,6 +143,7 @@ const programCards = [
     id: 'polycet',
     name: 'POLYCET',
     subtitle: '3-Yr Diploma',
+    durationLabel: '45-Day Batch',
     image: '/images/card-polycet-purple.jpg',
     icon: Wrench,
     accentPill: 'bg-amber-300 text-slate-950',
@@ -149,10 +153,31 @@ const programCards = [
     id: 'tsrjc',
     name: 'TSRJC',
     subtitle: 'Residential Junior Colleges',
+    durationLabel: '45-Day Batch',
     image: '/images/card-tsrjc-orange.jpg',
     icon: Landmark,
     accentPill: 'bg-white text-orange-700',
     arrowColor: 'text-orange-600',
+  },
+  {
+    id: 'kgbv',
+    name: 'KGBV',
+    subtitle: 'Girls Residential Schools & Inter',
+    durationLabel: '30-Day · 9 AM–5 PM',
+    image: '/images/card-neet.jpg',
+    icon: BookOpen,
+    accentPill: 'bg-amber-300 text-slate-950',
+    arrowColor: 'text-teal-700',
+  },
+  {
+    id: 'mjp',
+    name: 'MJP',
+    subtitle: 'BC Welfare Residential Entrance',
+    durationLabel: '30-Day · 9 AM–5 PM',
+    image: '/images/card-eapcet.jpg',
+    icon: GraduationCap,
+    accentPill: 'bg-white text-indigo-800',
+    arrowColor: 'text-indigo-700',
   },
 ] as const;
 
@@ -411,7 +436,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {programCards.map((card) => {
               const Icon = card.icon;
               const isSelected = selectedCourseId === card.id;
@@ -444,7 +469,7 @@ export default function HomePage() {
                       </div>
                       <p className="text-xs font-semibold text-white/95 mt-1">{card.subtitle}</p>
                       <span className={`inline-block mt-2.5 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs ${card.accentPill}`}>
-                        45-Day Batch
+                        {card.durationLabel}
                       </span>
                     </div>
 
@@ -502,13 +527,19 @@ export default function HomePage() {
                 >
                   Syllabus &amp; FAQ
                 </Link>
-                <a
-                  href={`${SITE_CONFIG.entranceExamUrl}?track=${selectedCourse.id.toUpperCase()}`}
-                  className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full"
-                >
-                  Free {selectedCourse.name} Test
-                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                </a>
+                {['eapcet', 'neet'].includes(selectedCourse.id) ? (
+                  <a
+                    href={`${SITE_CONFIG.entranceExamUrl}?track=${selectedCourse.id.toUpperCase()}`}
+                    className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full"
+                  >
+                    Free {selectedCourse.name} Test
+                    <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center px-3.5 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    Direct Admission — No Entrance Test
+                  </span>
+                )}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -525,21 +556,27 @@ export default function HomePage() {
                 Free Screening Test · No OTP · 1 Attempt
               </span>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                Take Your Free Admission Entrance Exam Now!
+                Take Your Free EAPCET / NEET Entrance Exam!
               </h2>
               <p className="text-sm sm:text-base text-slate-200 max-w-2xl">
-                Choose your track (EAPCET, NEET, POLYCET, or TSRJC) and attempt 60 randomized bilingual questions in English or Telugu on our official CBT platform. See your score right away — final rank &amp; official scorecard follow on WhatsApp after all students finish.
+                For <strong>EAPCET &amp; NEET</strong> students: attempt 60 randomized bilingual questions in English or Telugu on our official CBT platform. See your score right away — final rank &amp; official scorecard follow on WhatsApp. <em>(POLYCET, TSRJC, KGBV &amp; MJP students can go directly to the admission form — no test required.)</em>
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                {['EAPCET', 'NEET', 'POLYCET', 'TSRJC'].map((track) => (
+                {['EAPCET', 'NEET'].map((track) => (
                   <a
                     key={track}
                     href={`${SITE_CONFIG.entranceExamUrl}?track=${track}`}
                     className="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition-colors"
                   >
-                    {track} →
+                    {track} Entrance Test →
                   </a>
                 ))}
+                <a
+                  href={SITE_CONFIG.applyUrl}
+                  className="px-3 py-1 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/40 text-xs font-bold text-emerald-100 transition-colors"
+                >
+                  POLYCET / TSRJC / KGBV / MJP · Apply Directly →
+                </a>
               </div>
             </div>
             <div className="lg:col-span-5 bg-white/10 border border-white/20 rounded-2xl p-5 space-y-4 backdrop-blur-xs">

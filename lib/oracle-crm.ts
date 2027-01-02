@@ -13,8 +13,9 @@ function mapCourseCode(raw?: string): string | null {
   if (upper.includes('EAPCET') || upper.includes('EAMCET')) return 'EAPCET';
   if (upper.includes('NEET')) return 'NEET';
   if (upper.includes('POLYCET')) return 'POLYCET';
-  if (upper.includes('ECET')) return 'ECET';
-  if (upper.includes('JEE')) return 'JEE';
+  if (upper.includes('TSRJC')) return 'TSRJC';
+  if (upper.includes('KGBV')) return 'KGBV';
+  if (upper.includes('MJP')) return 'MJP';
   return null;
 }
 

@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Check,
   Clock,
+  GraduationCap,
   Video,
   Languages,
   MessageCircle,
@@ -24,9 +25,9 @@ import PageHeader from '@/components/PageHeader';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Coaching Programs — EAPCET, NEET, POLYCET & TSRJC',
+  title: 'Coaching Programs — EAPCET, NEET, POLYCET, TSRJC, KGBV & MJP',
   description:
-    '45-day intensive coaching for EAPCET, NEET, POLYCET, and TSRJC at Gajwel Campus & Live Online Zoom (English & Telugu Medium), with guided college exposure visits and free admission counselling.',
+    '45-day coaching for EAPCET, NEET, POLYCET & TSRJC and 30-day coaching for KGBV & MJP at Gajwel Campus & Live Online Zoom (English & Telugu Medium, 9 AM – 5 PM).',
 };
 
 const cardMeta = {
@@ -34,6 +35,8 @@ const cardMeta = {
   neet: { icon: Stethoscope, image: '/images/card-neet.jpg', accent: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
   polycet: { icon: Wrench, image: '/images/card-polycet-purple.jpg', accent: 'text-purple-700 bg-purple-50 border-purple-200' },
   tsrjc: { icon: Landmark, image: '/images/card-tsrjc-orange.jpg', accent: 'text-orange-700 bg-orange-50 border-orange-200' },
+  kgbv: { icon: BookOpen, image: '/images/card-neet.jpg', accent: 'text-teal-700 bg-teal-50 border-teal-200' },
+  mjp: { icon: GraduationCap, image: '/images/card-eapcet.jpg', accent: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
 } as const;
 
 const scheduleMeta = [
@@ -46,9 +49,9 @@ export default function EducationProgramsPage() {
   return (
     <div className="bg-white text-ink">
       <PageHeader
-        sectionLabel="Admissions Open · 45-Day Coaching"
-        title="EAPCET, NEET, POLYCET & TSRJC Coaching"
-        description="Structured full-day entrance exam preparation in English & Telugu medium — offline at Gajwel Campus or live online via Zoom — followed by free college exposure visits and admission counselling."
+        sectionLabel="Admissions Open · Online & Offline"
+        title="EAPCET, NEET, POLYCET, TSRJC, KGBV & MJP Coaching"
+        description="45-day intensive coaching for EAPCET, NEET, POLYCET & TSRJC, plus 30-day focused coaching (9 AM – 5 PM) for KGBV & MJP residential entrances — English & Telugu medium, Offline Gajwel Campus & Live Online Zoom."
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Programs' }]}
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -149,7 +152,7 @@ export default function EducationProgramsPage() {
                           </div>
                         </div>
                         <span className="text-xs font-extrabold bg-amber-300 text-slate-950 px-3 py-1 rounded-full shrink-0 tabular-nums">
-                          45 Days
+                          {course.shortDuration}
                         </span>
                       </div>
                     </div>

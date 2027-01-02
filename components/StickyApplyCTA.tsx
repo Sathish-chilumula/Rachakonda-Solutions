@@ -36,7 +36,7 @@ export default function StickyApplyCTA() {
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
           <span className="font-bold">Admissions open</span>
           <span className="text-blue-200">
-            EAPCET · NEET · POLYCET · TSRJC
+            EAPCET · NEET · POLYCET · TSRJC · KGBV · MJP
           </span>
         </div>
         <a

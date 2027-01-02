@@ -395,9 +395,9 @@ export default function Header() {
               {/* Energetic Admissions Card (NO fee tag) */}
               <div className="hero-canvas text-white rounded-2xl p-4 space-y-3">
                 <div>
-                  <p className="text-xs font-semibold text-amber-300">Admissions Open · 45-Day Coaching</p>
+                  <p className="text-xs font-semibold text-amber-300">Admissions Open · 45-Day &amp; 30-Day Batches</p>
                   <p className="font-display text-lg font-bold mt-0.5">
-                    EAPCET, NEET, POLYCET &amp; TSRJC
+                    EAPCET, NEET, POLYCET, TSRJC, KGBV &amp; MJP
                   </p>
                   <p className="text-xs text-blue-100 mt-1">
                     Offline &amp; Live Online Zoom · English &amp; Telugu Medium
