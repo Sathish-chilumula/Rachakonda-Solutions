@@ -213,13 +213,29 @@ export default function Footer() {
                   </span>
                 </div>
               </div>
-              <a
-                href="https://crm.rachakondasolutions.com/crm/login"
-                className="inline-flex items-center gap-1.5 border border-white/25 hover:border-amber-300 text-white hover:text-amber-300 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors"
-              >
-                Staff Login
-                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
-              </a>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="https://exam.rachakondasolutions.com"
+                  className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors"
+                >
+                  CBT Exam Portal
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://exam.rachakondasolutions.com/teacher"
+                  className="inline-flex items-center gap-1.5 border border-white/25 hover:border-amber-300 text-white hover:text-amber-300 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors"
+                >
+                  Faculty Login
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://crm.rachakondasolutions.com/crm/login"
+                  className="inline-flex items-center gap-1.5 border border-white/25 hover:border-amber-300 text-white hover:text-amber-300 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors"
+                >
+                  Staff CRM Login
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
