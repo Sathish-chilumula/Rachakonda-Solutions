@@ -62,6 +62,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.legalName,
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/og-preview.png?v=1',
+        width: 1200,
+        height: 630,
+        alt: 'Rachakonda Solutions Private Limited — EAPCET, NEET, POLYCET & TSRJC Coaching',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_CONFIG.legalName} — Entrance Coaching & Counselling`,
+    description: '45-day EAPCET, NEET, POLYCET & TSRJC coaching (Offline Gajwel & Live Online Zoom).',
+    images: ['/og-preview.png?v=1'],
   },
 };
 
