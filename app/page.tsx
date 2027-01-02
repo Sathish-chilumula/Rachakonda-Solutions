@@ -528,7 +528,7 @@ export default function HomePage() {
                 Take Your Free Admission Entrance Exam Now!
               </h2>
               <p className="text-sm sm:text-base text-slate-200 max-w-2xl">
-                Choose your track (EAPCET, NEET, POLYCET, or TSRJC) and attempt 30 simple bilingual questions in English or Telugu on our official CBT platform. Results &amp; rank are sent straight to your WhatsApp after the exam window closes.
+                Choose your track (EAPCET, NEET, POLYCET, or TSRJC) and attempt 60 randomized bilingual questions in English or Telugu on our official CBT platform. See your score right away — final rank &amp; official scorecard follow on WhatsApp after all students finish.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {['EAPCET', 'NEET', 'POLYCET', 'TSRJC'].map((track) => (
@@ -550,7 +550,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                  <span>Write the easy 30-minute CBT test in English or తెలుగు.</span>
+                  <span>Write the easy 60-minute randomized CBT test in English or తెలుగు.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
