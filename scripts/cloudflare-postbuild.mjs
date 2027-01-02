@@ -51,7 +51,8 @@ const routesJson = {
     "/icon.svg",
     "/sw.js",
     "/hero_students.png",
-    "/abstract_education_bg.png"
+    "/abstract_education_bg.png",
+    "/og-preview.png"
   ]
 };
 
