@@ -172,7 +172,7 @@ export const SITE_CONFIG = {
       outcome: 'Seats in Telangana KGBV Residential Schools & Junior Colleges',
       subjects: 'Mathematics, Science, English, Social Studies & Entrance Basics',
       highlights: [
-        '30-day focused coaching (Online & Offline, 9:00 AM – 5:00 PM)',
+        '30-day focused coaching (Online & Offline, 9:00 AM – 5:00 PM) · ₹2,500 one-time fee',
         'Bilingual English & Telugu instruction tailored for KGBV aspirants',
         'Practice worksheets, model tests & direct admission guidance',
       ],
@@ -195,7 +195,7 @@ export const SITE_CONFIG = {
       outcome: 'Admissions in top MJP Telangana BC Welfare Residential Schools & Junior Colleges',
       subjects: 'Mathematics, Physical Science, Biological Science, English & Social Studies',
       highlights: [
-        '30-day intensive coaching (Online & Offline, 9:00 AM – 5:00 PM)',
+        '30-day intensive coaching (Online & Offline, 9:00 AM – 5:00 PM) · ₹2,500 one-time fee',
         'Dedicated practice aligned to MJPTBCWREIS entrance syllabus',
         'Regular mock tests, OMR drills & complete admission support',
       ],
