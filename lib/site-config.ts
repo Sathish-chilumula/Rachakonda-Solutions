@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   tagline: 'All Questions, One Place, One Solution',
   siteUrl: 'https://rachakondasolutions.com',
   applyUrl: 'https://apply.rachakondasolutions.com/apply',
+  entranceExamUrl: 'https://exam.rachakondasolutions.com/entrance',
   whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb9VaKcAInPddeRT6515',
   instagramUrl: 'https://www.instagram.com/rachakonda_solutions/',
   instagramHandle: '@rachakonda_solutions',

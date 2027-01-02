@@ -154,6 +154,14 @@ export default function Header() {
               Programs
             </Link>
 
+            <a
+              href={SITE_CONFIG.entranceExamUrl}
+              className="px-3 py-1.5 text-sm font-bold rounded-full bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300/80 transition-colors whitespace-nowrap inline-flex items-center gap-1.5"
+            >
+              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" aria-hidden="true" />
+              Entrance Test
+            </a>
+
             {navGroups.map((group) => {
               const isGroupActive = group.items.some((item) => pathname.startsWith(item.href));
               const isOpen = openGroup === group.label;
@@ -413,6 +421,13 @@ export default function Header() {
                 >
                   Home
                 </Link>
+                <a
+                  href={SITE_CONFIG.entranceExamUrl}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-sm mb-1"
+                >
+                  <span>Free Admission Entrance Exam</span>
+                  <span className="px-2 py-0.5 rounded-full bg-white/80 text-[10px] font-black uppercase">Live</span>
+                </a>
                 <Link
                   href="/education"
                   className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${

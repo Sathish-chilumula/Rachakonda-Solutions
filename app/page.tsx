@@ -65,8 +65,8 @@ const heroSlides: HeroSlide[] = [
     primaryLabel: 'Take Admission Now',
     primaryHref: SITE_CONFIG.applyUrl,
     primaryExternal: true,
-    secondaryLabel: 'Explore Courses',
-    secondaryHref: '#programs',
+    secondaryLabel: 'Take Free Entrance Exam',
+    secondaryHref: SITE_CONFIG.entranceExamUrl,
     showExamStrip: true,
   },
   {
@@ -105,6 +105,7 @@ const heroSlides: HeroSlide[] = [
 ];
 
 const scrollBannerItems = [
+  { text: 'Free Admission Entrance Test — Register With Mobile Only', badge: 'FREE' },
   { text: 'Admissions Open Now', badge: 'LIVE' },
   { text: 'EAPCET · Engineering, Pharmacy & Agri', badge: null },
   { text: 'NEET · MBBS, BDS & AYUSH', badge: null },
@@ -501,9 +502,72 @@ export default function HomePage() {
                 >
                   Syllabus &amp; FAQ
                 </Link>
+                <a
+                  href={`${SITE_CONFIG.entranceExamUrl}?track=${selectedCourse.id.toUpperCase()}`}
+                  className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full"
+                >
+                  Free {selectedCourse.name} Test
+                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                </a>
               </div>
             </motion.div>
           </AnimatePresence>
+        </div>
+      </section>
+
+      {/* ═══ 2B. ADMISSION ENTRANCE EXAM BANNER (DIRECT ENTRY, NOT UNDER LOGIN) ═══ */}
+      <section id="entrance-exam" className="py-5 sm:py-6 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-gradient-to-br from-[#0f2942] via-[#173f7a] to-[#0f766e] text-white p-6 sm:p-8 lg:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold tracking-wide uppercase">
+                <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
+                Free Screening Test · No OTP · 1 Attempt
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+                Take Your Free Admission Entrance Exam Now!
+              </h2>
+              <p className="text-sm sm:text-base text-slate-200 max-w-2xl">
+                Choose your track (EAPCET, NEET, POLYCET, or TSRJC) and attempt 30 simple bilingual questions in English or Telugu on our official CBT platform. Results &amp; rank are sent straight to your WhatsApp after the exam window closes.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['EAPCET', 'NEET', 'POLYCET', 'TSRJC'].map((track) => (
+                  <a
+                    key={track}
+                    href={`${SITE_CONFIG.entranceExamUrl}?track=${track}`}
+                    className="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition-colors"
+                  >
+                    {track} →
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="lg:col-span-5 bg-white/10 border border-white/20 rounded-2xl p-5 space-y-4 backdrop-blur-xs">
+              <ol className="space-y-2.5 text-sm text-white/95">
+                <li className="flex items-start gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                  <span>Enter your 10-digit mobile number &amp; pick your track (no password needed).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                  <span>Write the easy 30-minute CBT test in English or తెలుగు.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                  <span>Get your official score, rank &amp; printable scorecard on WhatsApp.</span>
+                </li>
+              </ol>
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={SITE_CONFIG.entranceExamUrl}
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-full shadow-lg transition-all whitespace-nowrap"
+                >
+                  Start Free Entrance Exam
+                  <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
